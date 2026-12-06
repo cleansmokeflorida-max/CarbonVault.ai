@@ -1,26 +1,26 @@
 # CarbonVault.ai
 
-An independent company site: a luxury, high-security **vault** — a vault door you open into a gallery of diamonds, precious metals and collection pieces, with an exclusive-access request flow.
+An independent company site: a luxury **vault for graded collectibles** (sports cards, Pokémon, TCG) plus vault treasures (diamonds, gold, a crown). A chrome-and-violet vault door opens onto the hero render; a DNA-helix carousel of glass capsules holds placeholder slots (“Your slab here”); an exclusive-access request flow stores submissions in KV.
 
-> **Independent of TechSesh.** CarbonVault.ai is its own company and its own repo. It shares a visual language (gunmetal, carbon fibre, gold) with the TechSesh vault theme but nothing else.
+> **Independent of TechSesh.** CarbonVault.ai is its own company and its own repo. Theme: deep black, electric violet glow, polished chrome, gold highlights, crystal facets, DNA-helix motifs.
 
 ## What's real vs. placeholder
 
 | Real | Placeholder (clearly tagged on the page) |
 | --- | --- |
 | Name: CarbonVault.ai · Founder: Dillon Alfinito · Independent company | Company description, founding year, HQ, focus, patents |
-| Vault-door experience, gallery, access form, KV storage | All products, specifications and prices |
+| Vault-door experience, DNA-helix capsule carousel, treasures gallery, access form, KV storage | All products, specifications and prices; every capsule slot (“Your slab here”) |
 | Brand tone: “This is not for everyone.” | Real collection items (3 slots) · team members · membership tiers/benefits |
 | | Contact email / press contact / address · Terms · Privacy |
 
-All artwork (diamonds, bars, coins, watch, key, medal, vault door, membership card) is original CSS/SVG and illustrative only. Nothing on the site states a price, purity, provenance or value.
+The two hero/feature images are **concept renders supplied by the founder** (`public/img/hero-*`, `collection-*`). They depict example graded cards, players and characters; they are illustrative only and are not listings or owned items. Replace them with licensed or original art before treating the site as production. Everything else (vault door, helix, capsules, diamonds, bars, coins, crown, membership card) is original CSS/SVG. Nothing on the site states a price, grade, purity, provenance or value.
 
 ## Stack
 
 - **Cloudflare Worker** (`src/index.ts`, TypeScript) serving static assets from `public/` (Workers Assets). The Worker only runs for `/api/*`.
 - **KV** namespace `REQUESTS_KV` stores access requests (`req:<ISO time>:<id>`); a per-visitor hourly rate limit uses hashed IPs (never stored raw).
 - No frameworks, no runtime dependencies. Fonts (Cormorant Garamond + Inter) are self-hosted. Strict CSP in `public/_headers`.
-- Mobile-first, keyboard accessible, `prefers-reduced-motion` respected (the door stays closed and static; no scroll-jacking).
+- Mobile-first, keyboard accessible, `prefers-reduced-motion` respected (the door stays closed and static, no auto-spin; the helix only moves on user input).
 
 ## API
 
@@ -36,7 +36,7 @@ All artwork (diamonds, bars, coins, watch, key, medal, vault door, membership ca
 npm install
 npm run dev          # wrangler dev (local KV is simulated)
 npm run build        # regenerates public/index.html + CSP hash from tools/
-npm run restore      # rebuilds public/fonts + og.jpg from ./binaries (text-only repo); runs automatically before dev/deploy
+npm run restore      # rebuilds public/fonts, public/img and og.jpg from ./binaries (text-only repo); runs automatically before dev/deploy
 npm run typecheck
 ```
 

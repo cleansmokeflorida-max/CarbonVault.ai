@@ -8,7 +8,7 @@ export interface Env {
   ADMIN_TOKEN?: string;
 }
 
-const INTERESTS = ["Diamonds", "Gold", "Platinum", "Silver", "Collection pieces", "Partnership", "Press", "Something else"];
+const INTERESTS = ["Graded cards & TCG", "Diamonds", "Gold & metals", "Crowns & treasures", "Partnership", "Press", "Something else"];
 
 const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), {

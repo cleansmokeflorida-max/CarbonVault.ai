@@ -4,3 +4,4 @@ node_modules
 *.log
 public/fonts/*.woff2
 public/og.jpg
+public/img/

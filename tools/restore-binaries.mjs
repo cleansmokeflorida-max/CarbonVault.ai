@@ -1,11 +1,20 @@
-// Binary assets (fonts, og image) are stored as base64 text in ./binaries so the repo is text-only.
+// Binary assets (fonts, images, og image) are stored as base64 text in ./binaries so the repo is text-only.
 // This restores them into ./public. Runs automatically before `npm run dev` / `npm run deploy`.
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
 const src = new URL("../binaries/", import.meta.url);
-for (const f of readdirSync(src).filter((n) => n.endsWith(".b64"))) {
-  const name = f.replace(/\.b64$/, "");
-  const dest = new URL(name.endsWith(".woff2") ? `../public/fonts/${name}` : `../public/${name}`, import.meta.url);
-  mkdirSync(new URL("../public/fonts/", import.meta.url), { recursive: true });
-  writeFileSync(dest, Buffer.from(readFileSync(new URL(f, src), "utf8").trim(), "base64"));
+const put = (rel, b64) => {
+  const dest = new URL(`../public/${rel}`, import.meta.url);
+  mkdirSync(dirname(dest.pathname), { recursive: true });
+  writeFileSync(dest, Buffer.from(b64.trim(), "base64"));
+};
+let n = 0;
+for (const f of readdirSync(src)) {
+  if (f.endsWith(".json")) {
+    for (const [rel, b64] of Object.entries(JSON.parse(readFileSync(new URL(f, src), "utf8")))) { put(rel, b64); n++; }
+  } else if (f.endsWith(".b64")) {
+    const name = f.replace(/\.b64$/, "");
+    put(name.endsWith(".woff2") ? `fonts/${name}` : name, readFileSync(new URL(f, src), "utf8")); n++;
+  }
 }
-console.log("binaries restored");
+console.log(`binaries restored (${n} files)`);
