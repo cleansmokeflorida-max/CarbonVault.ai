@@ -5,3 +5,4 @@ node_modules
 public/fonts/*.woff2
 public/og.jpg
 public/img/
+public/video/
