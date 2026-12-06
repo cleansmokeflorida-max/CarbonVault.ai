@@ -2,12 +2,13 @@
 import { writeFileSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import * as A from "./art.mjs";
+import { creatorDnaSection } from "./creator-dna.mjs";
 
 const extraDefs = `<pattern id="cardWeave" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="rgba(255,255,255,.035)"/><rect x="4" y="4" width="4" height="4" fill="rgba(255,255,255,.035)"/></pattern>
 <linearGradient id="cardSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#a855f7" stop-opacity=".22"/></linearGradient>`;
 const defs = A.defs().replace("</defs>", extraDefs + "</defs>");
 
-const WIDTHS = { hero: [640, 960, 1455], collection: [600, 1000, 1500] };
+const WIDTHS = { hero: [640, 960, 1455], collection: [600, 1000, 1500], strain: [600, 1000, 1500], room: [600, 1000, 1500] };
 const pic = (name, sizes, { alt = "", eager = false, hi = false, cls = "", w, h, fallback }) => `<picture><source type="image/webp" srcset="${WIDTHS[name].map((x) => `/img/${name}-${x}.webp ${x}w`).join(", ")}" sizes="${sizes}"><img${cls ? ` class="${cls}"` : ""} src="/img/${name}-${fallback}.jpg" srcset="${WIDTHS[name].map((x) => `/img/${name}-${x}.jpg ${x}w`).join(", ")}" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}"${alt ? "" : ' aria-hidden="true"'} decoding="async"${eager ? "" : ' loading="lazy"'}${hi ? ' fetchpriority="high"' : ""}></picture>`;
 
 const CATS = { diamonds: "Diamonds", gold: "Gold", platinum: "Platinum", silver: "Silver", crowns: "Crowns" };
@@ -74,7 +75,7 @@ ${defs}
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="CarbonVault.ai — home">${BRAND}<span class="wm">Carbon<b>Vault</b><i>.ai</i></span></a>
   <nav class="links" id="links" aria-label="Primary">
-    <a href="#collection">Collection</a><a href="#capsules">Capsules</a><a href="#treasures">Treasures</a><a href="#about">About</a><a href="#access">Access</a><a href="#contact">Contact</a>
+    <a href="#collection">Collection</a><a href="#capsules">Capsules</a><a href="#creator-dna">Creator DNA</a><a href="#treasures">Treasures</a><a href="#about">About</a><a href="#access">Access</a><a href="#contact">Contact</a>
   </nav>
   <a class="btn btn-violet btn-sm nav-cta" href="#access">Request access</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><span></span><span></span></button>
@@ -168,6 +169,8 @@ ${defs}
   </div>
 </section>
 
+${creatorDnaSection(pic)}
+
 <!-- ============ TREASURES ============ -->
 <section class="sec vault" id="treasures" aria-labelledby="vault-h">
   <div class="wrap">
@@ -245,7 +248,7 @@ ${defs}
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120"><p class="err" id="e-name" role="alert"></p></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200"><p class="err" id="e-email" role="alert"></p></div>
       <div class="field"><label for="f-interest">I’m interested in</label>
-        <div class="sel"><select id="f-interest" name="interest"><option value="">Select (optional)</option><option>Graded cards &amp; TCG</option><option>Diamonds</option><option>Gold &amp; metals</option><option>Crowns &amp; treasures</option><option>Partnership</option><option>Press</option><option>Something else</option></select></div>
+        <div class="sel"><select id="f-interest" name="interest"><option value="">Select (optional)</option><option>Graded cards &amp; TCG</option><option>Creator DNA</option><option>Diamonds</option><option>Gold &amp; metals</option><option>Crowns &amp; treasures</option><option>Partnership</option><option>Press</option><option>Something else</option></select></div>
         <p class="err" id="e-interest" role="alert"></p></div>
       <div class="field"><label for="f-message">Message <span class="opt">(optional)</span></label><textarea id="f-message" name="message" rows="4" maxlength="1500"></textarea></div>
       <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -277,7 +280,7 @@ ${defs}
       </div>
       <div>
         <h3>Explore</h3>
-        <ul class="plain"><li><a href="#collection">Collection</a></li><li><a href="#capsules">Capsules</a></li><li><a href="#treasures">Treasures</a></li><li><a href="#access">Request access</a></li></ul>
+        <ul class="plain"><li><a href="#collection">Collection</a></li><li><a href="#capsules">Capsules</a></li><li><a href="#creator-dna">Creator DNA</a></li><li><a href="#treasures">Treasures</a></li><li><a href="#access">Request access</a></li></ul>
       </div>
     </div>
     <p class="legal">© <span id="yr">2026</span> CarbonVault.ai. All rights reserved. <span class="tag">Placeholder</span> [Terms · Privacy — to come]. Artwork on this site is illustrative concept art; nothing here is an offer to sell, a listing, a grade, or a statement of value. Third-party names and characters that appear in concept renders belong to their owners.</p>

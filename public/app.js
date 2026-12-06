@@ -1,4 +1,4 @@
-/* CarbonVault.ai — vault door, DNA helix carousel, gallery filter, access form. No dependencies. */
+/* CarbonVault.ai — vault door, DNA helix carousel, gallery filter, Creator DNA explorer, access form. No dependencies. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -273,4 +273,304 @@
       submit.disabled = false; submit.textContent = "Request access";
     }
   });
+
+
+  /* ---- Creator house video: muted autoplay, ping-pong, pause off-screen ---- */
+  const houseVid = $("#houseVid");
+  if (houseVid) {
+    const playHouse = () => {
+      if (reduced) { houseVid.pause(); houseVid.removeAttribute("autoplay"); return; }
+      let dir = 1, raf = 0;
+      const rewind = () => {
+        if (dir > 0 || houseVid.paused && dir > 0) return;
+        const next = houseVid.currentTime - (1 / 24);
+        if (next <= 0.05) {
+          houseVid.currentTime = 0;
+          dir = 1;
+          houseVid.play().catch(() => {});
+          return;
+        }
+        try { houseVid.currentTime = next; } catch {}
+        raf = requestAnimationFrame(rewind);
+      };
+      houseVid.addEventListener("ended", () => {
+        dir = -1;
+        houseVid.pause();
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(rewind);
+      });
+      const io = new IntersectionObserver(([e]) => {
+        if (reduced) return;
+        if (e.isIntersecting) {
+          if (dir > 0) houseVid.play().catch(() => {});
+          else raf = requestAnimationFrame(rewind);
+        } else {
+          houseVid.pause();
+          cancelAnimationFrame(raf);
+        }
+      }, { threshold: 0.25 });
+      io.observe(houseVid);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) { houseVid.pause(); cancelAnimationFrame(raf); }
+        else if (dir > 0) houseVid.play().catch(() => {});
+      });
+    };
+    playHouse();
+  }
+
+  /* ---- Creator DNA semantic-zoom explorer ---- */
+  const explorer = $("#explorer");
+  if (explorer) {
+    const dataEl = $("#dna-data");
+    const raw = dataEl ? (dataEl.content ? dataEl.content.textContent : dataEl.textContent) : "";
+    const DATA = raw && raw.trim() ? JSON.parse(raw) : { tiers: [], creators: [] };
+    const stage = $("#exStage"), cam = $("#exCam"), helix = $("#exHelix");
+    const strainEl = $("#exStrain"), back = $("#exBack"), crumb = $("#exCrumb"), live = $("#exLive");
+    const tierName = (id) => (DATA.tiers.find((t) => t.id === id) || {}).name || id;
+    let level = 1, current = null, cardFocus = null, zoom = 1, diving = false;
+    let rotY = 0, spinning = !reduced, hover = false, rafSpin = 0;
+
+    const say = (msg) => { if (live) live.textContent = msg; };
+    const setLevel = (n) => {
+      level = n;
+      explorer.dataset.level = String(n);
+      back.hidden = n === 1;
+      if (n === 1) { crumb.textContent = "Level 1 · DNA creator chart"; helix.hidden = false; strainEl.hidden = true; strainEl.innerHTML = ""; }
+      if (n === 2) crumb.textContent = current ? `Level 2 · Sample creator ${current.n} · ${tierName(current.tier)}` : "Level 2 · DNA strain";
+      if (n === 3) crumb.textContent = "Level 3 · Card";
+    };
+
+    let offset = 0;
+    const layout = () => {
+      const nodes = $$(".ex-node", helix);
+      const narrow = stage.clientWidth < 720;
+      const off = offset * Math.PI / 180;
+      if (narrow) {
+        const spacing = 86;
+        const R = 20;
+        nodes.forEach((el, i) => {
+          const a = i * 0.9 + off;
+          el.style.setProperty("--x", (Math.sin(a) * R).toFixed(1) + "px");
+          el.style.setProperty("--y", (i * spacing - ((nodes.length - 1) * spacing) / 2).toFixed(1) + "px");
+          el.style.setProperty("--z", "0px");
+          el.style.setProperty("--zIndex", String(i + 1));
+          el.style.opacity = "1";
+        });
+        return;
+      }
+      const R = Math.min(stage.clientWidth * 0.30, 240);
+      const span = stage.clientHeight * 0.62;
+      nodes.forEach((el, i) => {
+        const t = nodes.length > 1 ? i / (nodes.length - 1) : 0;
+        const a = i * 0.92 + off;
+        const x = Math.sin(a) * R;
+        const z = Math.cos(a) * R;
+        el.style.setProperty("--x", x.toFixed(1) + "px");
+        el.style.setProperty("--y", ((t - 0.5) * span).toFixed(1) + "px");
+        el.style.setProperty("--z", z.toFixed(1) + "px");
+        el.style.setProperty("--zIndex", String(Math.round(50 + z)));
+        el.style.opacity = String(0.45 + (z / (R || 1) + 1) * 0.28);
+      });
+    };
+    layout();
+    addEventListener("resize", layout);
+
+    const spin = () => {
+      if (!spinning || hover || level !== 1 || reduced) { rafSpin = 0; return; }
+      offset = (offset + 0.18) % 360;
+      layout();
+      rafSpin = requestAnimationFrame(spin);
+    };
+    const kickSpin = () => { if (!rafSpin && spinning && !reduced && level === 1) rafSpin = requestAnimationFrame(spin); };
+    helix.style.animation = "none";
+    kickSpin();
+    stage.addEventListener("pointerenter", () => { hover = true; });
+    stage.addEventListener("pointerleave", () => { hover = false; kickSpin(); });
+
+    const genericCard = (seed) =>
+      `<span class="ph-card" aria-hidden="true" style="filter:hue-rotate(${(seed * 47) % 160}deg)"><i></i></span>`;
+
+    const renderStrain = (c) => {
+      const eliteInner = c.elite === "render"
+        ? `<img src="/img/elite-560.webp" width="560" height="842" alt="Concept render of an example elite graded card. Illustrative only.">`
+        : genericCard(Number(c.n));
+      const caps = [];
+      caps.push(`<button type="button" class="strain-cap elite" data-card="elite" aria-label="Most elite card, Sample creator ${c.n}. Open card.">
+        <span class="mini-glass">${eliteInner}<span class="sr">Most elite card</span></span>
+      </button>`);
+      (c.slabs || []).forEach((name, i) => {
+        const a = (i + 1) * 1.1;
+        const R = 200 + (i % 2) * 28;
+        const x = Math.sin(a) * R, z = Math.cos(a) * R, y = (i - 2) * 36;
+        caps.push(`<button type="button" class="strain-cap" data-card="${i}" style="--x:${x}px;--y:${y}px;--z:${z}px;--zIndex:${Math.round(50+z)}" aria-label="${name}, a slab in this strain. Open card.">
+          <span class="mini-glass">${genericCard(i + Number(c.n))}<span class="sr">${name}</span></span>
+        </button>`);
+      });
+      strainEl.innerHTML = caps.join("") + `<p class="strain-who"><span class="tag">Sample creator</span><strong>Sample creator ${c.n}</strong><span>${tierName(c.tier)} · Level ${c.level} · ${c.points} pts</span></p>`;
+      $$(".strain-cap", strainEl).forEach((btn) => btn.addEventListener("click", () => openCard(c, btn.dataset.card)));
+    };
+
+    // lightbox
+    let light = $("#exLight");
+    if (!light) {
+      light = document.createElement("div");
+      light.id = "exLight";
+      light.className = "ex-light";
+      light.hidden = true;
+      light.setAttribute("role", "dialog");
+      light.setAttribute("aria-modal", "true");
+      light.setAttribute("aria-labelledby", "exLightH");
+      document.body.appendChild(light);
+    }
+    const closeLight = () => {
+      light.hidden = true;
+      light.innerHTML = "";
+      setLevel(2);
+      say("Closed the card. Back at the DNA strain.");
+      const btn = cardFocus && strainEl.querySelector(`[data-card="${cardFocus}"]`);
+      (btn || back).focus({ preventScroll: true });
+    };
+    const openCard = (c, which) => {
+      cardFocus = which;
+      const isElite = which === "elite";
+      const title = isElite ? `Most elite card · Sample creator ${c.n}` : (c.slabs[+which] || "Slab");
+      const img = (isElite && c.elite === "render")
+        ? `<img src="/img/elite-560.webp" width="560" height="842" alt="Concept render of an example elite graded card in a glass capsule. Illustrative only. Not a real listing.">`
+        : genericCard(isElite ? Number(c.n) : +which + Number(c.n));
+      light.innerHTML = `<div class="ex-sheet">
+        <button class="ex-close" type="button" id="exClose" aria-label="Close card">×</button>
+        <div class="ex-art">${img}</div>
+        <div>
+          <p class="eyebrow"><span class="rule"></span>${isElite ? "Most elite card" : "Slab"}</p>
+          <h3 id="exLightH">${title}</h3>
+          <p class="tag">Sample listing</p>
+          <dl>
+            <div><dt>Creator</dt><dd>Sample creator ${c.n} · ${tierName(c.tier)}</dd></div>
+            <div><dt>Grade</dt><dd><span class="tag">Placeholder</span> Grade —</dd></div>
+            <div><dt>Invention / note</dt><dd>${isElite ? "Center capsule of this DNA strain." : title}</dd></div>
+            <div><dt>Points</dt><dd>${c.points} on this strain (sample)</dd></div>
+          </dl>
+          <p class="body">Illustrative only. Nothing here is a real card, grade, offer or value.</p>
+          <span class="btn btn-violet btn-sm ex-soonbtn" aria-disabled="true">View on Millionaire Marketplace (coming soon)</span>
+        </div>
+      </div>`;
+      light.hidden = false;
+      setLevel(3);
+      say(`Opened ${title}.`);
+      $("#exClose", light).addEventListener("click", closeLight);
+      light.addEventListener("click", (e) => { if (e.target === light) closeLight(); });
+      $("#exClose", light).focus();
+    };
+
+    const diveTo = (c, btn) => {
+      if (diving || level !== 1) return;
+      current = c;
+      spinning = false;
+      const go = () => {
+        helix.hidden = true;
+        strainEl.hidden = false;
+        renderStrain(c);
+        cam.style.transform = "";
+        explorer.classList.remove("is-diving");
+        setLevel(2);
+        say(`Zoomed into Sample creator ${c.n}, ${tierName(c.tier)}. Click a card to open it.`);
+        const elite = strainEl.querySelector(".strain-cap.elite");
+        elite && elite.focus({ preventScroll: true });
+        diving = false;
+      };
+      if (reduced) { go(); return; }
+      diving = true;
+      explorer.classList.add("is-diving");
+      const r = btn.getBoundingClientRect(), s = stage.getBoundingClientRect();
+      const cx = r.left + r.width / 2 - (s.left + s.width / 2);
+      const cy = r.top + r.height / 2 - (s.top + s.height / 2);
+      cam.style.transform = `translate(${-cx * 2.2}px, ${-cy * 2.2}px) scale(3.2)`;
+      setTimeout(go, 880);
+    };
+
+    const zoomOut = () => {
+      if (level === 3) { closeLight(); return; }
+      if (level !== 2 || diving) return;
+      const id = current && current.id;
+      const done = () => {
+        explorer.classList.remove("is-diving");
+        cam.style.transform = "";
+        setLevel(1);
+        spinning = !reduced;
+        kickSpin();
+        say("Back at the DNA creator chart.");
+        const node = id && helix.querySelector(`.ex-btn[data-id="${id}"]`);
+        node && node.focus({ preventScroll: true });
+        diving = false;
+        zoom = 1;
+      };
+      if (reduced) { done(); return; }
+      diving = true;
+      explorer.classList.add("is-diving");
+      cam.style.transform = "scale(.6)";
+      setTimeout(() => { helix.hidden = false; strainEl.hidden = true; strainEl.innerHTML = ""; cam.style.transform = "scale(1)"; setTimeout(done, 400); }, 40);
+    };
+
+    $$(".ex-btn", helix).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const c = DATA.creators.find((x) => x.id === btn.dataset.id);
+        if (c) diveTo(c, btn);
+      });
+    });
+    back.addEventListener("click", zoomOut);
+
+    document.addEventListener("keydown", (e) => {
+      if (!explorer.contains(document.activeElement) && light.hidden && e.key !== "Escape") return;
+      if (e.key === "Escape") {
+        if (level > 1) { e.preventDefault(); zoomOut(); }
+        return;
+      }
+      if (level === 1 && (e.key === "Enter" || e.key === " ")) {
+        const btn = document.activeElement.closest && document.activeElement.closest(".ex-btn");
+        if (btn) { e.preventDefault(); btn.click(); }
+      }
+    });
+
+    // Wheel / pinch zoom: over the stage only.
+    const onZoom = (delta) => {
+      if (diving) return;
+      zoom = Math.max(0.4, Math.min(4, zoom * delta));
+      if (level === 1 && zoom >= 1.55) {
+        const focused = document.activeElement && document.activeElement.closest && document.activeElement.closest(".ex-btn");
+        const btn = focused || $(".ex-btn", helix);
+        const c = btn && DATA.creators.find((x) => x.id === btn.dataset.id);
+        if (c) { zoom = 1; diveTo(c, btn); }
+        return;
+      }
+      if (level === 2 && zoom <= 0.7) { zoom = 1; zoomOut(); return; }
+      if (level === 1 && !reduced) cam.style.transform = `scale(${zoom})`;
+    };
+    stage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      onZoom(e.deltaY > 0 ? 0.92 : 1.08);
+    }, { passive: false });
+
+    // Pinch
+    const pointers = new Map();
+    let pinch0 = 0;
+    stage.addEventListener("pointerdown", (e) => { pointers.set(e.pointerId, e); if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinch0 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    }});
+    stage.addEventListener("pointermove", (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, e);
+      if (pointers.size === 2 && pinch0) {
+        const [a, b] = [...pointers.values()];
+        const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+        const ratio = d / pinch0;
+        pinch0 = d;
+        onZoom(ratio);
+      }
+    });
+    const up = (e) => { pointers.delete(e.pointerId); if (pointers.size < 2) pinch0 = 0; };
+    stage.addEventListener("pointerup", up);
+    stage.addEventListener("pointercancel", up);
+  }
+
 })();
