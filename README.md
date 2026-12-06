@@ -1,4 +1,4 @@
-# CarbonVault.ai
+# vault 
 
 An independent company site: a luxury **vault for graded collectibles** (sports cards, Pokémon, TCG) plus vault treasures (diamonds, gold, a crown). A chrome-and-violet vault door opens onto the hero render; a DNA-helix carousel of glass capsules holds placeholder slots (“Your slab here”); a Creator DNA section gives every creator a showcase house and a DNA strain (elite card in the center capsule, other slabs around it), with a three-level zoom explorer on the DNA chart, points-and-level progress, and a preview house-items store; an exclusive-access request flow stores submissions in KV.
 
