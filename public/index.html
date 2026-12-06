@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>CarbonVault.ai — A private vault. This is not for everyone.</title>
-<meta name="description" content="CarbonVault.ai — a private vault of diamonds, precious metals and collection pieces. Request access.">
-<meta name="theme-color" content="#08090b">
+<title>CarbonVault.ai — A luxury vault for graded collectibles. This is not for everyone.</title>
+<meta name="description" content="CarbonVault.ai — a luxury vault for graded collectibles: sports cards, Pokémon and trading cards, plus diamonds, gold and treasures. Request access.">
+<meta name="theme-color" content="#05030b">
 <meta property="og:type" content="website">
-<meta property="og:title" content="CarbonVault.ai — A private vault">
-<meta property="og:description" content="Diamonds, precious metals and collection pieces behind a vault door. This is not for everyone. Request access.">
+<meta property="og:title" content="CarbonVault.ai — A luxury vault for graded collectibles">
+<meta property="og:description" content="Graded cards, collectibles and treasures, sealed in glass and kept in light. This is not for everyone. Request access.">
 <meta property="og:image" content="/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/hero-640.webp 640w, /img/hero-960.webp 960w, /img/hero-1455.webp 1455w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" href="/fonts/CormorantGaramond-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts.css">
@@ -34,52 +35,48 @@
 <linearGradient id="gGemC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9fb"/><stop offset="1" stop-color="#3d86bd"/></linearGradient>
 <linearGradient id="gGemD" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8cc7ee"/><stop offset="1" stop-color="#f4fbff"/></linearGradient>
 <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3e8ee"/><stop offset=".5" stop-color="#8a929e"/><stop offset="1" stop-color="#3a4049"/></linearGradient>
-<linearGradient id="gCarbon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2e33"/><stop offset="1" stop-color="#0d0e10"/></linearGradient>
-<radialGradient id="gDial" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#4a515c"/><stop offset=".6" stop-color="#252a31"/><stop offset="1" stop-color="#14171b"/></radialGradient>
-<radialGradient id="gFace" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#2a2f37"/><stop offset="1" stop-color="#0b0d10"/></radialGradient>
+<linearGradient id="gCarbon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2342"/><stop offset="1" stop-color="#0a0714"/></linearGradient>
+<linearGradient id="gViolet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d5ff"/><stop offset=".45" stop-color="#a855f7"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+<linearGradient id="gChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#9ea3ba"/><stop offset=".55" stop-color="#e7e9f6"/><stop offset=".8" stop-color="#5b5f7a"/><stop offset="1" stop-color="#cfd2e6"/></linearGradient>
+<radialGradient id="gDial" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#4a3f78"/><stop offset=".6" stop-color="#241c42"/><stop offset="1" stop-color="#0d0919"/></radialGradient>
+<radialGradient id="gFace" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#2a2048"/><stop offset="1" stop-color="#07050e"/></radialGradient>
 <pattern id="cardWeave" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="rgba(255,255,255,.035)"/><rect x="4" y="4" width="4" height="4" fill="rgba(255,255,255,.035)"/></pattern>
-<linearGradient id="cardSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#e9cf86" stop-opacity=".12"/></linearGradient></defs></svg>
-<a class="skip" href="#vault">Skip to the vault</a>
+<linearGradient id="cardSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#a855f7" stop-opacity=".22"/></linearGradient></defs></svg>
+<a class="skip" href="#collection">Skip to the collection</a>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="CarbonVault.ai — home">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#gGoldFront)" stroke-width="3.5"/><circle cx="32" cy="32" r="21" fill="url(#gFace)"/><path d="M32 16l11 11-11 19-11-19z" fill="none" stroke="url(#gGoldTop)" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 27h22" stroke="url(#gGoldTop)" stroke-width="2"/></svg>
-    <span class="wm">Carbon<b>Vault</b><i>.ai</i></span>
-  </a>
+  <a class="brand" href="#top" aria-label="CarbonVault.ai — home"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#gChrome)" stroke-width="3.5"/><circle cx="32" cy="32" r="21" fill="url(#gFace)"/><path d="M32 16l11 11-11 19-11-19z" fill="none" stroke="url(#gViolet)" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 27h22" stroke="url(#gViolet)" stroke-width="2"/></svg><span class="wm">Carbon<b>Vault</b><i>.ai</i></span></a>
   <nav class="links" id="links" aria-label="Primary">
-    <a href="#vault">The vault</a><a href="#collection">Collection</a><a href="#about">About</a><a href="#access">Access</a><a href="#contact">Contact</a>
+    <a href="#collection">Collection</a><a href="#capsules">Capsules</a><a href="#treasures">Treasures</a><a href="#about">About</a><a href="#access">Access</a><a href="#contact">Contact</a>
   </nav>
-  <a class="btn btn-gold btn-sm nav-cta" href="#access">Request access</a>
+  <a class="btn btn-violet btn-sm nav-cta" href="#access">Request access</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><span></span><span></span></button>
 </header>
 
 <main id="top">
-<!-- ============ GATE: the vault door ============ -->
+<!-- ============ GATE: the vault door opens onto the hero render ============ -->
 <section class="gate" id="gate" aria-label="CarbonVault.ai">
   <div class="stage" id="stage">
+    <div class="bgimg"><picture><source type="image/webp" srcset="/img/hero-640.webp 640w, /img/hero-960.webp 960w, /img/hero-1455.webp 1455w" sizes="100vw"><img src="/img/hero-960.jpg" srcset="/img/hero-640.jpg 640w, /img/hero-960.jpg 960w, /img/hero-1455.jpg 1455w" sizes="100vw" width="1455" height="912" alt="" aria-hidden="true" decoding="async" fetchpriority="high"></picture></div>
     <div class="ambient" aria-hidden="true"></div>
 
-    <div class="interior" aria-hidden="true">
-      <div class="wall"></div>
-      <div class="rays"></div>
-      <div class="int-gem"><svg viewBox="0 0 200 180" aria-hidden="true" focusable="false">
-<polygon points="10,70 55,25 55,70" fill="url(#gGemB)" opacity="1" stroke="rgba(255,255,255,.8)" stroke-width="1" stroke-linejoin="round"/><polygon points="55,25 100,25 100,70 55,70" fill="url(#gGemA)" opacity="1" stroke="rgba(255,255,255,.8)" stroke-width="1" stroke-linejoin="round"/><polygon points="100,25 145,25 145,70 100,70" fill="url(#gGemD)" opacity="1" stroke="rgba(255,255,255,.8)" stroke-width="1" stroke-linejoin="round"/><polygon points="145,25 190,70 145,70" fill="url(#gGemC)" opacity="1" stroke="rgba(255,255,255,.8)" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="10,70 55,70 100,172" fill="url(#gGemC)" opacity="1" stroke="rgba(255,255,255,.8)" stroke-width="1" stroke-linejoin="round"/><polygon points="55,70 100,70 100,172" fill="url(#gGemA)" opacity="0.95" stroke="rgba(255,255,255,.8)" stroke-width="1" stroke-linejoin="round"/><polygon points="100,70 145,70 100,172" fill="url(#gGemB)" opacity="1" stroke="rgba(255,255,255,.8)" stroke-width="1" stroke-linejoin="round"/><polygon points="145,70 190,70 100,172" fill="url(#gGemC)" opacity="0.95" stroke="rgba(255,255,255,.8)" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="55,25 145,25 190,70 10,70" fill="none" stroke="#fff" stroke-width="1.6"/></svg></div>
-      <div class="int-floor"></div>
+    <div class="interior">
+      <div class="int-img"><picture><source type="image/webp" srcset="/img/hero-640.webp 640w, /img/hero-960.webp 960w, /img/hero-1455.webp 1455w" sizes="100vw"><img src="/img/hero-960.jpg" srcset="/img/hero-640.jpg 640w, /img/hero-960.jpg 960w, /img/hero-1455.jpg 1455w" sizes="100vw" width="1455" height="912" alt="" aria-hidden="true" decoding="async"></picture></div>
+      <div class="int-glow"></div>
     </div>
+    <p class="sr">Concept render: a chrome-and-crystal vault inside a purple DNA helix, holding a graded football card on a glowing pedestal beside a gold crown, a diamond and gold bars.</p>
 
     <div class="portal" aria-hidden="true">
       <div class="frame"><div class="studs"><i style="--a:0deg"></i><i style="--a:15deg"></i><i style="--a:30deg"></i><i style="--a:45deg"></i><i style="--a:60deg"></i><i style="--a:75deg"></i><i style="--a:90deg"></i><i style="--a:105deg"></i><i style="--a:120deg"></i><i style="--a:135deg"></i><i style="--a:150deg"></i><i style="--a:165deg"></i><i style="--a:180deg"></i><i style="--a:195deg"></i><i style="--a:210deg"></i><i style="--a:225deg"></i><i style="--a:240deg"></i><i style="--a:255deg"></i><i style="--a:270deg"></i><i style="--a:285deg"></i><i style="--a:300deg"></i><i style="--a:315deg"></i><i style="--a:330deg"></i><i style="--a:345deg"></i></div></div>
       <div class="door">
         <div class="face"></div>
         <div class="carbon-ring"></div>
-        <div class="gold-ring"></div>
+        <div class="neon-ring"></div>
         <div class="bolts"><i class="bolt" style="--a:0deg"></i><i class="bolt" style="--a:22.5deg"></i><i class="bolt" style="--a:45deg"></i><i class="bolt" style="--a:67.5deg"></i><i class="bolt" style="--a:90deg"></i><i class="bolt" style="--a:112.5deg"></i><i class="bolt" style="--a:135deg"></i><i class="bolt" style="--a:157.5deg"></i><i class="bolt" style="--a:180deg"></i><i class="bolt" style="--a:202.5deg"></i><i class="bolt" style="--a:225deg"></i><i class="bolt" style="--a:247.5deg"></i><i class="bolt" style="--a:270deg"></i><i class="bolt" style="--a:292.5deg"></i><i class="bolt" style="--a:315deg"></i><i class="bolt" style="--a:337.5deg"></i></div>
-        <div class="dial" id="dial"><svg viewBox="0 0 300 300" aria-hidden="true" focusable="false"><circle cx="150" cy="150" r="146" fill="url(#gDial)" stroke="url(#gGoldFront)" stroke-width="2"/><circle cx="150" cy="150" r="140" fill="none" stroke="rgba(255,255,255,.1)"/><path d="M150 28L150 13" stroke="#f0d27a" stroke-width="2" stroke-linecap="round"/><text x="150" y="46" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#dfe3ea">0</text><path d="M158.2 19.3L158.6 13.3" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M166.4 20L167.2 14.1" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M174.5 21.3L175.7 15.4" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M182.6 23.1L184.1 17.3" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M189.2 29.2L192.3 19.7" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M198.2 28.2L200.4 22.6" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M205.8 31.5L208.3 26" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M213.1 35.2L216 29.9" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M220.2 39.4L223.4 34.3" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M221.7 51.3L230.5 39.2" stroke="#f0d27a" stroke-width="2" stroke-linecap="round"/><text x="213.5" y="66.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#dfe3ea">10</text><path d="M233.5 49.1L237.3 44.4" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M239.7 54.5L243.8 50.1" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M245.5 60.3L249.9 56.2" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M250.9 66.5L255.6 62.7" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M252.7 75.4L260.8 69.5" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M260.6 79.8L265.7 76.6" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M264.8 86.9L270.1 84" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M268.5 94.2L274 91.7" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M271.8 101.8L277.4 99.6" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M266 112.3L280.3 107.7" stroke="#f0d27a" stroke-width="2" stroke-linecap="round"/><text x="252.7" y="120.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#dfe3ea">20</text><path d="M276.9 117.4L282.7 115.9" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M278.7 125.5L284.6 124.3" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M280 133.6L285.9 132.8" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M280.7 141.8L286.7 141.4" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M277 150L287 150" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M280.7 158.2L286.7 158.6" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M280 166.4L285.9 167.2" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M278.7 174.5L284.6 175.7" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M276.9 182.6L282.7 184.1" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M266 187.7L280.3 192.3" stroke="#f0d27a" stroke-width="2" stroke-linecap="round"/><text x="252.7" y="187.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#dfe3ea">30</text><path d="M271.8 198.2L277.4 200.4" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M268.5 205.8L274 208.3" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M264.8 213.1L270.1 216" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M260.6 220.2L265.7 223.4" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M252.7 224.6L260.8 230.5" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M250.9 233.5L255.6 237.3" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M245.5 239.7L249.9 243.8" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M239.7 245.5L243.8 249.9" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M233.5 250.9L237.3 255.6" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M221.7 248.7L230.5 260.8" stroke="#f0d27a" stroke-width="2" stroke-linecap="round"/><text x="213.5" y="241.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#dfe3ea">40</text><path d="M220.2 260.6L223.4 265.7" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M213.1 264.8L216 270.1" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M205.8 268.5L208.3 274" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M198.2 271.8L200.4 277.4" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M189.2 270.8L192.3 280.3" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M182.6 276.9L184.1 282.7" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M174.5 278.7L175.7 284.6" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M166.4 280L167.2 285.9" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M158.2 280.7L158.6 286.7" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M150 272L150 287" stroke="#f0d27a" stroke-width="2" stroke-linecap="round"/><text x="150" y="262" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#dfe3ea">50</text><path d="M141.8 280.7L141.4 286.7" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M133.6 280L132.8 285.9" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M125.5 278.7L124.3 284.6" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M117.4 276.9L115.9 282.7" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M110.8 270.8L107.7 280.3" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M101.8 271.8L99.6 277.4" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M94.2 268.5L91.7 274" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M86.9 264.8L84 270.1" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M79.8 260.6L76.6 265.7" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M78.3 248.7L69.5 260.8" stroke="#f0d27a" stroke-width="2" stroke-linecap="round"/><text x="86.5" y="241.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#dfe3ea">60</text><path d="M66.5 250.9L62.7 255.6" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M60.3 245.5L56.2 249.9" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M54.5 239.7L50.1 243.8" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M49.1 233.5L44.4 237.3" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M47.3 224.6L39.2 230.5" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M39.4 220.2L34.3 223.4" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M35.2 213.1L29.9 216" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M31.5 205.8L26 208.3" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M28.2 198.2L22.6 200.4" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M34 187.7L19.7 192.3" stroke="#f0d27a" stroke-width="2" stroke-linecap="round"/><text x="47.3" y="187.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#dfe3ea">70</text><path d="M23.1 182.6L17.3 184.1" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M21.3 174.5L15.4 175.7" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M20 166.4L14.1 167.2" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M19.3 158.2L13.3 158.6" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M23 150L13 150" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M19.3 141.8L13.3 141.4" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M20 133.6L14.1 132.8" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M21.3 125.5L15.4 124.3" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M23.1 117.4L17.3 115.9" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M34 112.3L19.7 107.7" stroke="#f0d27a" stroke-width="2" stroke-linecap="round"/><text x="47.3" y="120.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#dfe3ea">80</text><path d="M28.2 101.8L22.6 99.6" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M31.5 94.2L26 91.7" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M35.2 86.9L29.9 84" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M39.4 79.8L34.3 76.6" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M47.3 75.4L39.2 69.5" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M49.1 66.5L44.4 62.7" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M54.5 60.3L50.1 56.2" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M60.3 54.5L56.2 50.1" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M66.5 49.1L62.7 44.4" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M78.3 51.3L69.5 39.2" stroke="#f0d27a" stroke-width="2" stroke-linecap="round"/><text x="86.5" y="66.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#dfe3ea">90</text><path d="M79.8 39.4L76.6 34.3" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M86.9 35.2L84 29.9" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M94.2 31.5L91.7 26" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M101.8 28.2L99.6 22.6" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M110.8 29.2L107.7 19.7" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M117.4 23.1L115.9 17.3" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M125.5 21.3L124.3 15.4" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M133.6 20L132.8 14.1" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/><path d="M141.8 19.3L141.4 13.3" stroke="#c8ced8" stroke-width="1" stroke-linecap="round"/>
-<circle cx="150" cy="150" r="82" fill="url(#gFace)" stroke="rgba(224,190,100,.5)" stroke-width="1.5"/>
-<g fill="none" stroke="url(#gSteel)" stroke-width="7" stroke-linecap="round"><path d="M150 150L150 78"/><path d="M150 150L212 186"/><path d="M150 150L88 186"/></g>
-<g fill="url(#gGoldTop)"><circle cx="150" cy="74" r="8"/><circle cx="215" cy="188" r="8"/><circle cx="85" cy="188" r="8"/></g>
+        <div class="dial" id="dial"><svg viewBox="0 0 300 300" aria-hidden="true" focusable="false"><circle cx="150" cy="150" r="146" fill="url(#gDial)" stroke="url(#gChrome)" stroke-width="2.5"/><circle cx="150" cy="150" r="140" fill="none" stroke="rgba(167,139,250,.35)"/><path d="M150 28L150 13" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round"/><text x="150" y="46" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ede9fe">0</text><path d="M158.2 19.3L158.6 13.3" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M166.4 20L167.2 14.1" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M174.5 21.3L175.7 15.4" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M182.6 23.1L184.1 17.3" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M189.2 29.2L192.3 19.7" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M198.2 28.2L200.4 22.6" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M205.8 31.5L208.3 26" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M213.1 35.2L216 29.9" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M220.2 39.4L223.4 34.3" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M221.7 51.3L230.5 39.2" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round"/><text x="213.5" y="66.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ede9fe">10</text><path d="M233.5 49.1L237.3 44.4" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M239.7 54.5L243.8 50.1" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M245.5 60.3L249.9 56.2" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M250.9 66.5L255.6 62.7" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M252.7 75.4L260.8 69.5" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M260.6 79.8L265.7 76.6" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M264.8 86.9L270.1 84" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M268.5 94.2L274 91.7" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M271.8 101.8L277.4 99.6" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M266 112.3L280.3 107.7" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round"/><text x="252.7" y="120.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ede9fe">20</text><path d="M276.9 117.4L282.7 115.9" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M278.7 125.5L284.6 124.3" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M280 133.6L285.9 132.8" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M280.7 141.8L286.7 141.4" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M277 150L287 150" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M280.7 158.2L286.7 158.6" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M280 166.4L285.9 167.2" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M278.7 174.5L284.6 175.7" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M276.9 182.6L282.7 184.1" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M266 187.7L280.3 192.3" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round"/><text x="252.7" y="187.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ede9fe">30</text><path d="M271.8 198.2L277.4 200.4" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M268.5 205.8L274 208.3" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M264.8 213.1L270.1 216" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M260.6 220.2L265.7 223.4" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M252.7 224.6L260.8 230.5" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M250.9 233.5L255.6 237.3" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M245.5 239.7L249.9 243.8" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M239.7 245.5L243.8 249.9" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M233.5 250.9L237.3 255.6" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M221.7 248.7L230.5 260.8" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round"/><text x="213.5" y="241.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ede9fe">40</text><path d="M220.2 260.6L223.4 265.7" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M213.1 264.8L216 270.1" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M205.8 268.5L208.3 274" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M198.2 271.8L200.4 277.4" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M189.2 270.8L192.3 280.3" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M182.6 276.9L184.1 282.7" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M174.5 278.7L175.7 284.6" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M166.4 280L167.2 285.9" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M158.2 280.7L158.6 286.7" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M150 272L150 287" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round"/><text x="150" y="262" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ede9fe">50</text><path d="M141.8 280.7L141.4 286.7" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M133.6 280L132.8 285.9" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M125.5 278.7L124.3 284.6" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M117.4 276.9L115.9 282.7" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M110.8 270.8L107.7 280.3" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M101.8 271.8L99.6 277.4" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M94.2 268.5L91.7 274" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M86.9 264.8L84 270.1" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M79.8 260.6L76.6 265.7" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M78.3 248.7L69.5 260.8" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round"/><text x="86.5" y="241.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ede9fe">60</text><path d="M66.5 250.9L62.7 255.6" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M60.3 245.5L56.2 249.9" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M54.5 239.7L50.1 243.8" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M49.1 233.5L44.4 237.3" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M47.3 224.6L39.2 230.5" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M39.4 220.2L34.3 223.4" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M35.2 213.1L29.9 216" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M31.5 205.8L26 208.3" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M28.2 198.2L22.6 200.4" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M34 187.7L19.7 192.3" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round"/><text x="47.3" y="187.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ede9fe">70</text><path d="M23.1 182.6L17.3 184.1" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M21.3 174.5L15.4 175.7" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M20 166.4L14.1 167.2" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M19.3 158.2L13.3 158.6" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M23 150L13 150" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M19.3 141.8L13.3 141.4" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M20 133.6L14.1 132.8" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M21.3 125.5L15.4 124.3" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M23.1 117.4L17.3 115.9" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M34 112.3L19.7 107.7" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round"/><text x="47.3" y="120.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ede9fe">80</text><path d="M28.2 101.8L22.6 99.6" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M31.5 94.2L26 91.7" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M35.2 86.9L29.9 84" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M39.4 79.8L34.3 76.6" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M47.3 75.4L39.2 69.5" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M49.1 66.5L44.4 62.7" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M54.5 60.3L50.1 56.2" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M60.3 54.5L56.2 50.1" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M66.5 49.1L62.7 44.4" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M78.3 51.3L69.5 39.2" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round"/><text x="86.5" y="66.6" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ede9fe">90</text><path d="M79.8 39.4L76.6 34.3" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M86.9 35.2L84 29.9" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M94.2 31.5L91.7 26" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M101.8 28.2L99.6 22.6" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M110.8 29.2L107.7 19.7" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M117.4 23.1L115.9 17.3" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M125.5 21.3L124.3 15.4" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M133.6 20L132.8 14.1" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/><path d="M141.8 19.3L141.4 13.3" stroke="#c9cde0" stroke-width="1" stroke-linecap="round"/>
+<circle cx="150" cy="150" r="82" fill="url(#gFace)" stroke="rgba(167,139,250,.7)" stroke-width="1.5"/>
+<g fill="none" stroke="url(#gChrome)" stroke-width="7" stroke-linecap="round"><path d="M150 150L150 78"/><path d="M150 150L212 186"/><path d="M150 150L88 186"/></g>
+<g fill="url(#gViolet)"><circle cx="150" cy="74" r="8"/><circle cx="215" cy="188" r="8"/><circle cx="85" cy="188" r="8"/></g>
 <circle cx="150" cy="150" r="30" fill="url(#gGoldFront)" stroke="url(#gGoldTop)" stroke-width="2"/><circle cx="150" cy="150" r="22" fill="url(#gFace)"/>
 <path d="M150 134l12 12-12 18-12-18z" fill="none" stroke="url(#gGoldTop)" stroke-width="2" stroke-linejoin="round"/><path d="M138 146h24" stroke="url(#gGoldTop)" stroke-width="1.5"/></svg></div>
         <div class="pointer"></div>
@@ -91,43 +88,144 @@
     <canvas class="dust" id="dust" aria-hidden="true"></canvas>
 
     <div class="copy" id="copy">
-      <p class="eyebrow"><span class="rule"></span>Private vault · Request access</p>
+      <p class="eyebrow"><span class="rule"></span>Private vault · Graded collectibles</p>
       <h1 class="wordmark">Carbon<b>Vault</b><i>.ai</i></h1>
-      <p class="tag-serif">Diamonds. Precious metals. Pieces that outlast us.</p>
+      <p class="tag-serif">Graded cards, collectibles and treasures — sealed in glass, kept in light.</p>
       <p class="not-for">This is not for everyone.</p>
       <div class="cta">
-        <a class="btn btn-gold" id="open" href="#vault">Open the vault</a>
+        <a class="btn btn-violet" id="open" href="#collection">Open the vault</a>
         <a class="btn btn-ghost" href="#access">Request access</a>
       </div>
     </div>
 
-    <p class="welcome" id="welcome" aria-hidden="true">You’re inside.<span>Scroll to view the collection</span></p>
+    <p class="welcome" id="welcome" aria-hidden="true">You’re inside.<span>Concept render · scroll to explore</span></p>
     <div class="cue" id="cue" aria-hidden="true"><span></span>Scroll to open</div>
     <div class="fade-bottom" aria-hidden="true"></div>
   </div>
 </section>
 
-<!-- ============ THE VAULT: gallery ============ -->
-<section class="sec vault" id="vault" aria-labelledby="vault-h">
+<!-- ============ COLLECTION: render 2 feature ============ -->
+<section class="sec collection" id="collection" aria-labelledby="col-h">
   <div class="wrap">
-    <p class="eyebrow rv"><span class="rule"></span>The vault</p>
+    <p class="eyebrow rv"><span class="rule"></span>The collection</p>
     <div class="head">
-      <h2 id="vault-h" class="rv">Inside, every piece<br>has its own <em>light.</em></h2>
-      <p class="lede rv">A first look at the kinds of pieces CarbonVault is built to hold. The artwork is illustrative only; real inventory, specifications and pricing are placeholders until confirmed.</p>
+      <h2 id="col-h" class="rv">Graded. Sealed.<br><em>On display.</em></h2>
+      <p class="lede rv">CarbonVault is a luxury vault for graded collectibles — sports cards, Pokémon and trading card games — alongside diamonds, gold and other treasures.</p>
+    </div>
+    <figure class="feature rv">
+      <picture><source type="image/webp" srcset="/img/collection-600.webp 600w, /img/collection-1000.webp 1000w, /img/collection-1500.webp 1500w" sizes="(min-width: 1240px) 1180px, 100vw"><img class="feat-img" src="/img/collection-1000.jpg" srcset="/img/collection-600.jpg 600w, /img/collection-1000.jpg 1000w, /img/collection-1500.jpg 1500w" sizes="(min-width: 1240px) 1180px, 100vw" width="1500" height="1194" alt="Concept render: a double helix of crystal strands holding glass capsules on chrome and gold bases, each displaying a graded trading card." decoding="async" loading="lazy"></picture>
+      <figcaption><span class="tag">Concept render</span> Illustrative artwork only. No card, grade, player, character or value shown is a real listing or an owned item.</figcaption>
+    </figure>
+    <ul class="pills rv" aria-label="What the vault is for">
+      <li>Graded sports cards</li><li>Pokémon &amp; trading card games</li><li>Diamonds</li><li>Gold &amp; precious metals</li><li>Crowns &amp; treasures</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CAPSULES: DNA helix carousel ============ -->
+<section class="sec capsules" id="capsules" aria-labelledby="cap-h">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="rule"></span>The capsules</p>
+    <div class="head">
+      <h2 id="cap-h" class="rv">Your slab <em>here.</em></h2>
+      <p class="lede rv">Each capsule is a slot for one graded slab, lit like it matters. These are placeholders — nothing inside is a real listing. Drag the helix, or use the arrows.</p>
+    </div>
+    <div class="helix-wrap rv">
+      <div class="helix-stage" id="helixStage" role="group" aria-roledescription="carousel" aria-label="DNA helix of glass capsules">
+        <div class="glowfloor" aria-hidden="true"></div>
+        <canvas class="hxc" id="hxBack" aria-hidden="true"></canvas>
+        <div class="caps" id="caps"><button class="cap" type="button" data-a="0" data-interest="Graded cards &amp; TCG" aria-label="Capsule 1 of 8: your slab here. Enquire about this slot.">
+  <span class="cap-glass"><span class="slab"><b>Your slab here</b><small>Slot 01 · Grade —</small></span></span>
+  <span class="cap-ring" aria-hidden="true"></span>
+  <span class="cap-crown" aria-hidden="true"><svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M4 20V8l8 6 8-10 8 10 8-6v12z" fill="url(#gGoldFront)" stroke="url(#gGoldTop)" stroke-width="1.2" stroke-linejoin="round"/><circle cx="4" cy="6" r="2" fill="url(#gGoldTop)"/><circle cx="20" cy="2.5" r="2.2" fill="url(#gGoldTop)"/><circle cx="36" cy="6" r="2" fill="url(#gGoldTop)"/></svg></span>
+  <span class="cap-base" aria-hidden="true"><span class="cap-gem"><svg viewBox="0 0 40 34" aria-hidden="true" focusable="false"><polygon points="2,12 11,2 29,2 38,12 20,32" fill="url(#gGemA)" stroke="rgba(255,255,255,.9)" stroke-width="1" stroke-linejoin="round"/><polygon points="2,12 38,12 20,32" fill="url(#gGemC)" opacity=".85"/><path d="M11 2l9 10 9-10M20 12v20" stroke="rgba(255,255,255,.7)" fill="none" stroke-width=".8"/></svg></span></span>
+</button><button class="cap" type="button" data-a="90" data-interest="Graded cards &amp; TCG" aria-label="Capsule 2 of 8: your slab here. Enquire about this slot.">
+  <span class="cap-glass"><span class="slab"><b>Your slab here</b><small>Slot 02 · Grade —</small></span></span>
+  <span class="cap-ring" aria-hidden="true"></span>
+  <span class="cap-crown" aria-hidden="true"><svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M4 20V8l8 6 8-10 8 10 8-6v12z" fill="url(#gGoldFront)" stroke="url(#gGoldTop)" stroke-width="1.2" stroke-linejoin="round"/><circle cx="4" cy="6" r="2" fill="url(#gGoldTop)"/><circle cx="20" cy="2.5" r="2.2" fill="url(#gGoldTop)"/><circle cx="36" cy="6" r="2" fill="url(#gGoldTop)"/></svg></span>
+  <span class="cap-base" aria-hidden="true"><span class="cap-gem"><svg viewBox="0 0 40 34" aria-hidden="true" focusable="false"><polygon points="2,12 11,2 29,2 38,12 20,32" fill="url(#gGemA)" stroke="rgba(255,255,255,.9)" stroke-width="1" stroke-linejoin="round"/><polygon points="2,12 38,12 20,32" fill="url(#gGemC)" opacity=".85"/><path d="M11 2l9 10 9-10M20 12v20" stroke="rgba(255,255,255,.7)" fill="none" stroke-width=".8"/></svg></span></span>
+</button><button class="cap" type="button" data-a="180" data-interest="Graded cards &amp; TCG" aria-label="Capsule 3 of 8: your slab here. Enquire about this slot.">
+  <span class="cap-glass"><span class="slab"><b>Your slab here</b><small>Slot 03 · Grade —</small></span></span>
+  <span class="cap-ring" aria-hidden="true"></span>
+  <span class="cap-crown" aria-hidden="true"><svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M4 20V8l8 6 8-10 8 10 8-6v12z" fill="url(#gGoldFront)" stroke="url(#gGoldTop)" stroke-width="1.2" stroke-linejoin="round"/><circle cx="4" cy="6" r="2" fill="url(#gGoldTop)"/><circle cx="20" cy="2.5" r="2.2" fill="url(#gGoldTop)"/><circle cx="36" cy="6" r="2" fill="url(#gGoldTop)"/></svg></span>
+  <span class="cap-base" aria-hidden="true"><span class="cap-gem"><svg viewBox="0 0 40 34" aria-hidden="true" focusable="false"><polygon points="2,12 11,2 29,2 38,12 20,32" fill="url(#gGemA)" stroke="rgba(255,255,255,.9)" stroke-width="1" stroke-linejoin="round"/><polygon points="2,12 38,12 20,32" fill="url(#gGemC)" opacity=".85"/><path d="M11 2l9 10 9-10M20 12v20" stroke="rgba(255,255,255,.7)" fill="none" stroke-width=".8"/></svg></span></span>
+</button><button class="cap" type="button" data-a="270" data-interest="Graded cards &amp; TCG" aria-label="Capsule 4 of 8: your slab here. Enquire about this slot.">
+  <span class="cap-glass"><span class="slab"><b>Your slab here</b><small>Slot 04 · Grade —</small></span></span>
+  <span class="cap-ring" aria-hidden="true"></span>
+  <span class="cap-crown" aria-hidden="true"><svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M4 20V8l8 6 8-10 8 10 8-6v12z" fill="url(#gGoldFront)" stroke="url(#gGoldTop)" stroke-width="1.2" stroke-linejoin="round"/><circle cx="4" cy="6" r="2" fill="url(#gGoldTop)"/><circle cx="20" cy="2.5" r="2.2" fill="url(#gGoldTop)"/><circle cx="36" cy="6" r="2" fill="url(#gGoldTop)"/></svg></span>
+  <span class="cap-base" aria-hidden="true"><span class="cap-gem"><svg viewBox="0 0 40 34" aria-hidden="true" focusable="false"><polygon points="2,12 11,2 29,2 38,12 20,32" fill="url(#gGemA)" stroke="rgba(255,255,255,.9)" stroke-width="1" stroke-linejoin="round"/><polygon points="2,12 38,12 20,32" fill="url(#gGemC)" opacity=".85"/><path d="M11 2l9 10 9-10M20 12v20" stroke="rgba(255,255,255,.7)" fill="none" stroke-width=".8"/></svg></span></span>
+</button><button class="cap" type="button" data-a="360" data-interest="Graded cards &amp; TCG" aria-label="Capsule 5 of 8: your slab here. Enquire about this slot.">
+  <span class="cap-glass"><span class="slab"><b>Your slab here</b><small>Slot 05 · Grade —</small></span></span>
+  <span class="cap-ring" aria-hidden="true"></span>
+  <span class="cap-crown" aria-hidden="true"><svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M4 20V8l8 6 8-10 8 10 8-6v12z" fill="url(#gGoldFront)" stroke="url(#gGoldTop)" stroke-width="1.2" stroke-linejoin="round"/><circle cx="4" cy="6" r="2" fill="url(#gGoldTop)"/><circle cx="20" cy="2.5" r="2.2" fill="url(#gGoldTop)"/><circle cx="36" cy="6" r="2" fill="url(#gGoldTop)"/></svg></span>
+  <span class="cap-base" aria-hidden="true"><span class="cap-gem"><svg viewBox="0 0 40 34" aria-hidden="true" focusable="false"><polygon points="2,12 11,2 29,2 38,12 20,32" fill="url(#gGemA)" stroke="rgba(255,255,255,.9)" stroke-width="1" stroke-linejoin="round"/><polygon points="2,12 38,12 20,32" fill="url(#gGemC)" opacity=".85"/><path d="M11 2l9 10 9-10M20 12v20" stroke="rgba(255,255,255,.7)" fill="none" stroke-width=".8"/></svg></span></span>
+</button><button class="cap" type="button" data-a="450" data-interest="Graded cards &amp; TCG" aria-label="Capsule 6 of 8: your slab here. Enquire about this slot.">
+  <span class="cap-glass"><span class="slab"><b>Your slab here</b><small>Slot 06 · Grade —</small></span></span>
+  <span class="cap-ring" aria-hidden="true"></span>
+  <span class="cap-crown" aria-hidden="true"><svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M4 20V8l8 6 8-10 8 10 8-6v12z" fill="url(#gGoldFront)" stroke="url(#gGoldTop)" stroke-width="1.2" stroke-linejoin="round"/><circle cx="4" cy="6" r="2" fill="url(#gGoldTop)"/><circle cx="20" cy="2.5" r="2.2" fill="url(#gGoldTop)"/><circle cx="36" cy="6" r="2" fill="url(#gGoldTop)"/></svg></span>
+  <span class="cap-base" aria-hidden="true"><span class="cap-gem"><svg viewBox="0 0 40 34" aria-hidden="true" focusable="false"><polygon points="2,12 11,2 29,2 38,12 20,32" fill="url(#gGemA)" stroke="rgba(255,255,255,.9)" stroke-width="1" stroke-linejoin="round"/><polygon points="2,12 38,12 20,32" fill="url(#gGemC)" opacity=".85"/><path d="M11 2l9 10 9-10M20 12v20" stroke="rgba(255,255,255,.7)" fill="none" stroke-width=".8"/></svg></span></span>
+</button><button class="cap" type="button" data-a="540" data-interest="Graded cards &amp; TCG" aria-label="Capsule 7 of 8: your slab here. Enquire about this slot.">
+  <span class="cap-glass"><span class="slab"><b>Your slab here</b><small>Slot 07 · Grade —</small></span></span>
+  <span class="cap-ring" aria-hidden="true"></span>
+  <span class="cap-crown" aria-hidden="true"><svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M4 20V8l8 6 8-10 8 10 8-6v12z" fill="url(#gGoldFront)" stroke="url(#gGoldTop)" stroke-width="1.2" stroke-linejoin="round"/><circle cx="4" cy="6" r="2" fill="url(#gGoldTop)"/><circle cx="20" cy="2.5" r="2.2" fill="url(#gGoldTop)"/><circle cx="36" cy="6" r="2" fill="url(#gGoldTop)"/></svg></span>
+  <span class="cap-base" aria-hidden="true"><span class="cap-gem"><svg viewBox="0 0 40 34" aria-hidden="true" focusable="false"><polygon points="2,12 11,2 29,2 38,12 20,32" fill="url(#gGemA)" stroke="rgba(255,255,255,.9)" stroke-width="1" stroke-linejoin="round"/><polygon points="2,12 38,12 20,32" fill="url(#gGemC)" opacity=".85"/><path d="M11 2l9 10 9-10M20 12v20" stroke="rgba(255,255,255,.7)" fill="none" stroke-width=".8"/></svg></span></span>
+</button><button class="cap" type="button" data-a="630" data-interest="Graded cards &amp; TCG" aria-label="Capsule 8 of 8: your slab here. Enquire about this slot.">
+  <span class="cap-glass"><span class="slab"><b>Your slab here</b><small>Slot 08 · Grade —</small></span></span>
+  <span class="cap-ring" aria-hidden="true"></span>
+  <span class="cap-crown" aria-hidden="true"><svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M4 20V8l8 6 8-10 8 10 8-6v12z" fill="url(#gGoldFront)" stroke="url(#gGoldTop)" stroke-width="1.2" stroke-linejoin="round"/><circle cx="4" cy="6" r="2" fill="url(#gGoldTop)"/><circle cx="20" cy="2.5" r="2.2" fill="url(#gGoldTop)"/><circle cx="36" cy="6" r="2" fill="url(#gGoldTop)"/></svg></span>
+  <span class="cap-base" aria-hidden="true"><span class="cap-gem"><svg viewBox="0 0 40 34" aria-hidden="true" focusable="false"><polygon points="2,12 11,2 29,2 38,12 20,32" fill="url(#gGemA)" stroke="rgba(255,255,255,.9)" stroke-width="1" stroke-linejoin="round"/><polygon points="2,12 38,12 20,32" fill="url(#gGemC)" opacity=".85"/><path d="M11 2l9 10 9-10M20 12v20" stroke="rgba(255,255,255,.7)" fill="none" stroke-width=".8"/></svg></span></span>
+</button></div>
+        <canvas class="hxc front" id="hxFront" aria-hidden="true"></canvas>
+      </div>
+      <div class="ctrl" role="group" aria-label="Carousel controls">
+        <button class="round" id="prev" type="button" aria-label="Previous capsule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="round" id="play" type="button" aria-pressed="false" aria-label="Pause rotation"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+        <button class="round" id="next" type="button" aria-label="Next capsule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TREASURES ============ -->
+<section class="sec vault" id="treasures" aria-labelledby="vault-h">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="rule"></span>Treasures</p>
+    <div class="head">
+      <h2 id="vault-h" class="rv">Beyond the slabs,<br>the vault keeps its <em>treasures.</em></h2>
+      <p class="lede rv">Diamonds, gold, platinum, silver and a crown — the kinds of pieces CarbonVault is built to hold. The artwork is illustrative; real inventory, specifications and pricing are placeholders until confirmed.</p>
     </div>
 
-    <div class="chips rv" role="group" aria-label="Filter the vault">
+    <div class="chips rv" role="group" aria-label="Filter the treasures">
       <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
       <button type="button" class="chip" data-f="diamonds" aria-pressed="false">Diamonds</button>
       <button type="button" class="chip" data-f="gold" aria-pressed="false">Gold</button>
       <button type="button" class="chip" data-f="platinum" aria-pressed="false">Platinum</button>
       <button type="button" class="chip" data-f="silver" aria-pressed="false">Silver</button>
-      <button type="button" class="chip" data-f="collection" aria-pressed="false">Collection</button>
+      <button type="button" class="chip" data-f="crowns" aria-pressed="false">Crowns</button>
     </div>
 
     <div class="shelf" id="shelf">
       
-<article class="stand rv" data-cat="diamonds" style="--d:0s">
+<article class="stand rv" data-cat="crowns" style="--d:0s">
+  <div class="cone" aria-hidden="true"></div>
+  <div class="art"><svg class="piece" viewBox="0 0 200 130" aria-hidden="true" focusable="false"><ellipse cx="100" cy="118" rx="60" ry="7" fill="rgba(0,0,0,.55)"/>
+<path d="M40 100V54l30 22 30-36 30 36 30-22v46z" fill="url(#gGoldFront)" stroke="url(#gGoldTop)" stroke-width="2" stroke-linejoin="round"/>
+<path d="M40 100V54l30 22 30-36 30 36 30-22v46z" fill="url(#gGoldTop)" opacity=".18"/>
+<rect x="38" y="96" width="124" height="16" rx="4" fill="url(#gGoldTop)" stroke="rgba(60,40,6,.35)"/>
+<circle cx="40" cy="48" r="6" fill="url(#gGoldTop)"/><circle cx="100" cy="34" r="7" fill="url(#gGoldTop)"/><circle cx="160" cy="48" r="6" fill="url(#gGoldTop)"/>
+<circle cx="68" cy="104" r="4.5" fill="url(#gViolet)"/><circle cx="100" cy="104" r="5.5" fill="url(#gGemC)"/><circle cx="132" cy="104" r="4.5" fill="url(#gViolet)"/>
+<path d="M52 70l4 22M148 70l-4 22" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M74 66l6-8" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <div class="ped" aria-hidden="true"></div>
+  <div class="plaque">
+    <h3>Gold crown</h3>
+    <p class="cat">Crowns</p>
+    <p class="ph"><span class="tag">Placeholder</span> Specifications &amp; price</p>
+    <button class="enq" type="button" data-interest="Crowns & treasures">Enquire <span aria-hidden="true">→</span></button>
+  </div>
+</article>
+      
+<article class="stand rv" data-cat="diamonds" style="--d:0.08s">
   <div class="cone" aria-hidden="true"></div>
   <div class="art"><svg class="piece gem" viewBox="0 0 200 130" aria-hidden="true" focusable="false"><ellipse cx="100" cy="119" rx="52" ry="6" fill="rgba(0,0,0,.55)"/>
 <g transform="translate(36 6) scale(.64)">
@@ -145,7 +243,7 @@
   </div>
 </article>
       
-<article class="stand rv" data-cat="diamonds" style="--d:0.08s">
+<article class="stand rv" data-cat="diamonds" style="--d:0.16s">
   <div class="cone" aria-hidden="true"></div>
   <div class="art"><svg class="piece gem" viewBox="0 0 200 130" aria-hidden="true" focusable="false"><ellipse cx="100" cy="119" rx="46" ry="6" fill="rgba(0,0,0,.55)"/>
 <g transform="rotate(-8 100 62)">
@@ -162,7 +260,7 @@
   </div>
 </article>
       
-<article class="stand rv" data-cat="gold" style="--d:0.16s">
+<article class="stand rv" data-cat="gold" style="--d:0.24s">
   <div class="cone" aria-hidden="true"></div>
   <div class="art"><svg class="piece" viewBox="0 0 200 130" aria-hidden="true" focusable="false"><ellipse cx="100" cy="118" rx="84" ry="8" fill="rgba(0,0,0,.55)"/>
 <polygon points="156,80 182,54 190,82 164,108" fill="url(#gGoldSide)"/>
@@ -178,11 +276,11 @@
     <h3>Gold bar</h3>
     <p class="cat">Gold</p>
     <p class="ph"><span class="tag">Placeholder</span> Specifications &amp; price</p>
-    <button class="enq" type="button" data-interest="Gold">Enquire <span aria-hidden="true">→</span></button>
+    <button class="enq" type="button" data-interest="Gold & metals">Enquire <span aria-hidden="true">→</span></button>
   </div>
 </article>
       
-<article class="stand rv" data-cat="gold" style="--d:0.24s">
+<article class="stand rv" data-cat="gold" style="--d:0.32s">
   <div class="cone" aria-hidden="true"></div>
   <div class="art"><svg class="piece" viewBox="0 0 200 130" aria-hidden="true" focusable="false"><ellipse cx="100" cy="118" rx="84" ry="8" fill="rgba(0,0,0,.55)"/><rect x="25" y="102.5" width="58" height="5.5" fill="url(#gGoldSide)"/><ellipse cx="54" cy="108" rx="29" ry="8.5" fill="url(#gGoldSide)"/><path d="M25 103.5q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="25" y="97" width="58" height="5.5" fill="url(#gGoldSide)"/><ellipse cx="54" cy="102.5" rx="29" ry="8.5" fill="url(#gGoldSide)"/><path d="M25 98q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="25" y="91.5" width="58" height="5.5" fill="url(#gGoldSide)"/><ellipse cx="54" cy="97" rx="29" ry="8.5" fill="url(#gGoldSide)"/><path d="M25 92.5q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="25" y="86" width="58" height="5.5" fill="url(#gGoldSide)"/><ellipse cx="54" cy="91.5" rx="29" ry="8.5" fill="url(#gGoldSide)"/><path d="M25 87q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="25" y="80.5" width="58" height="5.5" fill="url(#gGoldSide)"/><ellipse cx="54" cy="86" rx="29" ry="8.5" fill="url(#gGoldSide)"/><ellipse cx="54" cy="80.5" rx="29" ry="8.5" fill="url(#gGoldTop)"/><ellipse cx="54" cy="80.5" rx="22.6" ry="6.6" fill="none" stroke="rgba(60,40,6,.35)"/><path d="M54 77.1l3.6 3.4-3.6 3.4-3.6-3.4z" fill="rgba(60,40,6,.4)"/><ellipse cx="43.9" cy="78.5" rx="10.1" ry="1.9" fill="#fff" opacity=".35"/><path d="M29 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M34 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M39 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M44 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M49 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M54 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M59 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M64 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M69 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M74 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M79 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><rect x="83" y="106.5" width="58" height="5.5" fill="url(#gGoldSide)"/><ellipse cx="112" cy="112" rx="29" ry="8.5" fill="url(#gGoldSide)"/><path d="M83 107.5q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="101" width="58" height="5.5" fill="url(#gGoldSide)"/><ellipse cx="112" cy="106.5" rx="29" ry="8.5" fill="url(#gGoldSide)"/><path d="M83 102q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="95.5" width="58" height="5.5" fill="url(#gGoldSide)"/><ellipse cx="112" cy="101" rx="29" ry="8.5" fill="url(#gGoldSide)"/><path d="M83 96.5q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="90" width="58" height="5.5" fill="url(#gGoldSide)"/><ellipse cx="112" cy="95.5" rx="29" ry="8.5" fill="url(#gGoldSide)"/><path d="M83 91q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="84.5" width="58" height="5.5" fill="url(#gGoldSide)"/><ellipse cx="112" cy="90" rx="29" ry="8.5" fill="url(#gGoldSide)"/><path d="M83 85.5q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="79" width="58" height="5.5" fill="url(#gGoldSide)"/><ellipse cx="112" cy="84.5" rx="29" ry="8.5" fill="url(#gGoldSide)"/><path d="M83 80q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="73.5" width="58" height="5.5" fill="url(#gGoldSide)"/><ellipse cx="112" cy="79" rx="29" ry="8.5" fill="url(#gGoldSide)"/><path d="M83 74.5q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="68" width="58" height="5.5" fill="url(#gGoldSide)"/><ellipse cx="112" cy="73.5" rx="29" ry="8.5" fill="url(#gGoldSide)"/><path d="M83 69q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="62.5" width="58" height="5.5" fill="url(#gGoldSide)"/><ellipse cx="112" cy="68" rx="29" ry="8.5" fill="url(#gGoldSide)"/><ellipse cx="112" cy="62.5" rx="29" ry="8.5" fill="url(#gGoldTop)"/><ellipse cx="112" cy="62.5" rx="22.6" ry="6.6" fill="none" stroke="rgba(60,40,6,.35)"/><path d="M112 59.1l3.6 3.4-3.6 3.4-3.6-3.4z" fill="rgba(60,40,6,.4)"/><ellipse cx="101.9" cy="60.5" rx="10.1" ry="1.9" fill="#fff" opacity=".35"/><path d="M87 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M92 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M97 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M102 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M107 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M112 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M117 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M122 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M127 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M132 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M137 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><rect x="136" y="99" width="48" height="5" fill="url(#gGoldSide)"/><ellipse cx="160" cy="104" rx="24" ry="7" fill="url(#gGoldSide)"/><path d="M136 100q24 11.9 48 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="136" y="94" width="48" height="5" fill="url(#gGoldSide)"/><ellipse cx="160" cy="99" rx="24" ry="7" fill="url(#gGoldSide)"/><path d="M136 95q24 11.9 48 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="136" y="89" width="48" height="5" fill="url(#gGoldSide)"/><ellipse cx="160" cy="94" rx="24" ry="7" fill="url(#gGoldSide)"/><ellipse cx="160" cy="89" rx="24" ry="7" fill="url(#gGoldTop)"/><ellipse cx="160" cy="89" rx="18.7" ry="5.5" fill="none" stroke="rgba(60,40,6,.35)"/><path d="M160 85.6l3.6 3.4-3.6 3.4-3.6-3.4z" fill="rgba(60,40,6,.4)"/><ellipse cx="151.6" cy="87" rx="8.4" ry="1.5" fill="#fff" opacity=".35"/><path d="M140 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M145 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M150 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M155 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M160 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M165 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M170 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M175 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M180 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/></svg></div>
   <div class="ped" aria-hidden="true"></div>
@@ -190,11 +288,11 @@
     <h3>Gold coins</h3>
     <p class="cat">Gold</p>
     <p class="ph"><span class="tag">Placeholder</span> Specifications &amp; price</p>
-    <button class="enq" type="button" data-interest="Gold">Enquire <span aria-hidden="true">→</span></button>
+    <button class="enq" type="button" data-interest="Gold & metals">Enquire <span aria-hidden="true">→</span></button>
   </div>
 </article>
       
-<article class="stand rv" data-cat="platinum" style="--d:0.32s">
+<article class="stand rv" data-cat="platinum" style="--d:0.4s">
   <div class="cone" aria-hidden="true"></div>
   <div class="art"><svg class="piece" viewBox="0 0 200 130" aria-hidden="true" focusable="false"><ellipse cx="100" cy="118" rx="84" ry="8" fill="rgba(0,0,0,.55)"/>
 <polygon points="156,80 182,54 190,82 164,108" fill="url(#gPlatSide)"/>
@@ -210,19 +308,7 @@
     <h3>Platinum bar</h3>
     <p class="cat">Platinum</p>
     <p class="ph"><span class="tag">Placeholder</span> Specifications &amp; price</p>
-    <button class="enq" type="button" data-interest="Platinum">Enquire <span aria-hidden="true">→</span></button>
-  </div>
-</article>
-      
-<article class="stand rv" data-cat="platinum" style="--d:0.4s">
-  <div class="cone" aria-hidden="true"></div>
-  <div class="art"><svg class="piece" viewBox="0 0 200 130" aria-hidden="true" focusable="false"><ellipse cx="100" cy="118" rx="84" ry="8" fill="rgba(0,0,0,.55)"/><rect x="25" y="102.5" width="58" height="5.5" fill="url(#gPlatFront)"/><ellipse cx="54" cy="108" rx="29" ry="8.5" fill="url(#gPlatFront)"/><path d="M25 103.5q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="25" y="97" width="58" height="5.5" fill="url(#gPlatFront)"/><ellipse cx="54" cy="102.5" rx="29" ry="8.5" fill="url(#gPlatFront)"/><path d="M25 98q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="25" y="91.5" width="58" height="5.5" fill="url(#gPlatFront)"/><ellipse cx="54" cy="97" rx="29" ry="8.5" fill="url(#gPlatFront)"/><path d="M25 92.5q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="25" y="86" width="58" height="5.5" fill="url(#gPlatFront)"/><ellipse cx="54" cy="91.5" rx="29" ry="8.5" fill="url(#gPlatFront)"/><path d="M25 87q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="25" y="80.5" width="58" height="5.5" fill="url(#gPlatFront)"/><ellipse cx="54" cy="86" rx="29" ry="8.5" fill="url(#gPlatFront)"/><ellipse cx="54" cy="80.5" rx="29" ry="8.5" fill="url(#gPlatTop)"/><ellipse cx="54" cy="80.5" rx="22.6" ry="6.6" fill="none" stroke="rgba(60,40,6,.35)"/><path d="M54 77.1l3.6 3.4-3.6 3.4-3.6-3.4z" fill="rgba(60,40,6,.4)"/><ellipse cx="43.9" cy="78.5" rx="10.1" ry="1.9" fill="#fff" opacity=".35"/><path d="M29 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M34 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M39 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M44 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M49 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M54 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M59 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M64 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M69 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M74 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M79 81.5v26.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><rect x="83" y="106.5" width="58" height="5.5" fill="url(#gPlatFront)"/><ellipse cx="112" cy="112" rx="29" ry="8.5" fill="url(#gPlatFront)"/><path d="M83 107.5q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="101" width="58" height="5.5" fill="url(#gPlatFront)"/><ellipse cx="112" cy="106.5" rx="29" ry="8.5" fill="url(#gPlatFront)"/><path d="M83 102q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="95.5" width="58" height="5.5" fill="url(#gPlatFront)"/><ellipse cx="112" cy="101" rx="29" ry="8.5" fill="url(#gPlatFront)"/><path d="M83 96.5q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="90" width="58" height="5.5" fill="url(#gPlatFront)"/><ellipse cx="112" cy="95.5" rx="29" ry="8.5" fill="url(#gPlatFront)"/><path d="M83 91q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="84.5" width="58" height="5.5" fill="url(#gPlatFront)"/><ellipse cx="112" cy="90" rx="29" ry="8.5" fill="url(#gPlatFront)"/><path d="M83 85.5q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="79" width="58" height="5.5" fill="url(#gPlatFront)"/><ellipse cx="112" cy="84.5" rx="29" ry="8.5" fill="url(#gPlatFront)"/><path d="M83 80q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="73.5" width="58" height="5.5" fill="url(#gPlatFront)"/><ellipse cx="112" cy="79" rx="29" ry="8.5" fill="url(#gPlatFront)"/><path d="M83 74.5q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="68" width="58" height="5.5" fill="url(#gPlatFront)"/><ellipse cx="112" cy="73.5" rx="29" ry="8.5" fill="url(#gPlatFront)"/><path d="M83 69q29 14.45 58 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="83" y="62.5" width="58" height="5.5" fill="url(#gPlatFront)"/><ellipse cx="112" cy="68" rx="29" ry="8.5" fill="url(#gPlatFront)"/><ellipse cx="112" cy="62.5" rx="29" ry="8.5" fill="url(#gPlatTop)"/><ellipse cx="112" cy="62.5" rx="22.6" ry="6.6" fill="none" stroke="rgba(60,40,6,.35)"/><path d="M112 59.1l3.6 3.4-3.6 3.4-3.6-3.4z" fill="rgba(60,40,6,.4)"/><ellipse cx="101.9" cy="60.5" rx="10.1" ry="1.9" fill="#fff" opacity=".35"/><path d="M87 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M92 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M97 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M102 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M107 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M112 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M117 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M122 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M127 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M132 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M137 63.5v48.5" stroke="rgba(0,0,0,.14)" stroke-width="1"/><rect x="136" y="99" width="48" height="5" fill="url(#gPlatFront)"/><ellipse cx="160" cy="104" rx="24" ry="7" fill="url(#gPlatFront)"/><path d="M136 100q24 11.9 48 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="136" y="94" width="48" height="5" fill="url(#gPlatFront)"/><ellipse cx="160" cy="99" rx="24" ry="7" fill="url(#gPlatFront)"/><path d="M136 95q24 11.9 48 0" fill="none" stroke="rgba(0,0,0,.2)"/><rect x="136" y="89" width="48" height="5" fill="url(#gPlatFront)"/><ellipse cx="160" cy="94" rx="24" ry="7" fill="url(#gPlatFront)"/><ellipse cx="160" cy="89" rx="24" ry="7" fill="url(#gPlatTop)"/><ellipse cx="160" cy="89" rx="18.7" ry="5.5" fill="none" stroke="rgba(60,40,6,.35)"/><path d="M160 85.6l3.6 3.4-3.6 3.4-3.6-3.4z" fill="rgba(60,40,6,.4)"/><ellipse cx="151.6" cy="87" rx="8.4" ry="1.5" fill="#fff" opacity=".35"/><path d="M140 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M145 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M150 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M155 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M160 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M165 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M170 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M175 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/><path d="M180 90v14" stroke="rgba(0,0,0,.14)" stroke-width="1"/></svg></div>
-  <div class="ped" aria-hidden="true"></div>
-  <div class="plaque">
-    <h3>Platinum coins</h3>
-    <p class="cat">Platinum</p>
-    <p class="ph"><span class="tag">Placeholder</span> Specifications &amp; price</p>
-    <button class="enq" type="button" data-interest="Platinum">Enquire <span aria-hidden="true">→</span></button>
+    <button class="enq" type="button" data-interest="Gold & metals">Enquire <span aria-hidden="true">→</span></button>
   </div>
 </article>
       
@@ -242,7 +328,7 @@
     <h3>Silver bar</h3>
     <p class="cat">Silver</p>
     <p class="ph"><span class="tag">Placeholder</span> Specifications &amp; price</p>
-    <button class="enq" type="button" data-interest="Silver">Enquire <span aria-hidden="true">→</span></button>
+    <button class="enq" type="button" data-interest="Gold & metals">Enquire <span aria-hidden="true">→</span></button>
   </div>
 </article>
       
@@ -254,73 +340,11 @@
     <h3>Silver coins</h3>
     <p class="cat">Silver</p>
     <p class="ph"><span class="tag">Placeholder</span> Specifications &amp; price</p>
-    <button class="enq" type="button" data-interest="Silver">Enquire <span aria-hidden="true">→</span></button>
+    <button class="enq" type="button" data-interest="Gold & metals">Enquire <span aria-hidden="true">→</span></button>
   </div>
 </article>
     </div>
     <p class="note rv" id="empty" hidden>Nothing on this shelf yet.</p>
-  </div>
-</section>
-
-<section class="sec cases" id="collection" aria-labelledby="col-h">
-  <div class="wrap">
-    <p class="eyebrow rv"><span class="rule"></span>Collection</p>
-    <div class="head">
-      <h2 id="col-h" class="rv">Behind glass. <em>Pieces with a past.</em></h2>
-      <p class="lede rv">Real collection items will live in these cases. The three below are placeholder slots with illustrative artwork — no real item, history or value is claimed.</p>
-    </div>
-    <div class="caseRow" id="caseRow">
-      
-<article class="case rv" data-cat="collection" style="--d:0.1s">
-  <div class="glass" aria-hidden="true"></div>
-  <div class="art"><svg class="piece" viewBox="0 0 200 130" aria-hidden="true" focusable="false"><ellipse cx="100" cy="120" rx="48" ry="6" fill="rgba(0,0,0,.5)"/>
-<rect x="84" y="2" width="32" height="28" rx="5" fill="url(#gCarbon)" stroke="rgba(224,190,100,.35)"/><rect x="84" y="94" width="32" height="28" rx="5" fill="url(#gCarbon)" stroke="rgba(224,190,100,.35)"/>
-<rect x="136" y="56" width="7" height="12" rx="2" fill="url(#gGoldFront)"/>
-<circle cx="100" cy="62" r="40" fill="url(#gGoldFront)"/><circle cx="100" cy="62" r="40" fill="none" stroke="url(#gGoldTop)" stroke-width="2"/><circle cx="100" cy="62" r="35" fill="url(#gSteel)"/><circle cx="100" cy="62" r="32" fill="url(#gFace)"/>
-<path d="M100 39L100 32.5" stroke="#e9d9a3" stroke-width="2" stroke-linecap="round"/><path d="M113 39.5L114.8 36.5" stroke="#e9d9a3" stroke-width="1" stroke-linecap="round"/><path d="M122.5 49L125.5 47.3" stroke="#e9d9a3" stroke-width="1" stroke-linecap="round"/><path d="M123 62L129.5 62" stroke="#e9d9a3" stroke-width="2" stroke-linecap="round"/><path d="M122.5 75L125.5 76.8" stroke="#e9d9a3" stroke-width="1" stroke-linecap="round"/><path d="M113 84.5L114.8 87.5" stroke="#e9d9a3" stroke-width="1" stroke-linecap="round"/><path d="M100 85L100 91.5" stroke="#e9d9a3" stroke-width="2" stroke-linecap="round"/><path d="M87 84.5L85.3 87.5" stroke="#e9d9a3" stroke-width="1" stroke-linecap="round"/><path d="M77.5 75L74.5 76.8" stroke="#e9d9a3" stroke-width="1" stroke-linecap="round"/><path d="M77 62L70.5 62" stroke="#e9d9a3" stroke-width="2" stroke-linecap="round"/><path d="M77.5 49L74.5 47.3" stroke="#e9d9a3" stroke-width="1" stroke-linecap="round"/><path d="M87 39.5L85.2 36.5" stroke="#e9d9a3" stroke-width="1" stroke-linecap="round"/><path d="M100 62L100 40" stroke="#f3e6b8" stroke-width="2" stroke-linecap="round"/><path d="M100 62L116 70" stroke="#f3e6b8" stroke-width="2.4" stroke-linecap="round"/><circle cx="100" cy="62" r="2.6" fill="url(#gGoldTop)"/><path d="M100 62L100 33" stroke="#c0392b" stroke-width=".8" transform="rotate(48 100 62)"/>
-<path d="M72 44a36 36 0 0 1 22-14" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></svg></div>
-  <div class="ped plinth" aria-hidden="true"></div>
-  <div class="plaque">
-    <p class="cat">Collection piece 01</p>
-    <h3>[Item name — placeholder]</h3>
-    <p class="ph"><span class="tag">Placeholder</span> Name · era · origin · condition</p>
-    <button class="enq" type="button" data-interest="Collection pieces">Enquire <span aria-hidden="true">→</span></button>
-  </div>
-</article>
-      
-<article class="case rv" data-cat="collection" style="--d:0.2s">
-  <div class="glass" aria-hidden="true"></div>
-  <div class="art"><svg class="piece" viewBox="0 0 200 130" aria-hidden="true" focusable="false"><ellipse cx="100" cy="120" rx="58" ry="6" fill="rgba(0,0,0,.5)"/>
-<g transform="rotate(-24 100 64)">
-<circle cx="52" cy="64" r="22" fill="none" stroke="url(#gGoldTop)" stroke-width="8"/><circle cx="52" cy="64" r="9" fill="none" stroke="url(#gGoldFront)" stroke-width="5"/>
-<circle cx="52" cy="64" r="22" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1" stroke-dasharray="2 5"/>
-<rect x="72" y="60" width="86" height="8" rx="3" fill="url(#gGoldFront)"/><rect x="72" y="60" width="86" height="3" rx="1.5" fill="#fff" opacity=".35"/>
-<rect x="78" y="56" width="5" height="16" rx="2" fill="url(#gGoldTop)"/><rect x="90" y="57" width="4" height="14" rx="2" fill="url(#gGoldTop)"/>
-<path d="M140 68v14h6v-6h4v8h6V68z" fill="url(#gGoldFront)"/></g></svg></div>
-  <div class="ped plinth" aria-hidden="true"></div>
-  <div class="plaque">
-    <p class="cat">Collection piece 02</p>
-    <h3>[Item name — placeholder]</h3>
-    <p class="ph"><span class="tag">Placeholder</span> Name · era · origin · condition</p>
-    <button class="enq" type="button" data-interest="Collection pieces">Enquire <span aria-hidden="true">→</span></button>
-  </div>
-</article>
-      
-<article class="case rv" data-cat="collection" style="--d:0.30000000000000004s">
-  <div class="glass" aria-hidden="true"></div>
-  <div class="art"><svg class="piece" viewBox="0 0 200 130" aria-hidden="true" focusable="false"><ellipse cx="100" cy="122" rx="40" ry="5" fill="rgba(0,0,0,.5)"/>
-<path d="M76 4L100 50L124 4Z" fill="url(#gCarbon)" stroke="rgba(224,190,100,.4)"/><path d="M92 4L100 20L108 4" fill="none" stroke="url(#gGoldTop)" stroke-width="2"/>
-<circle cx="100" cy="78" r="38" fill="url(#gGoldFront)"/><circle cx="100" cy="78" r="38" fill="none" stroke="url(#gGoldTop)" stroke-width="2.5"/><circle cx="100" cy="78" r="30" fill="url(#gGoldTop)" stroke="rgba(60,40,6,.35)"/>
-<path d="M100 66L100 56" stroke="rgba(60,40,6,.45)" stroke-width="1.6" stroke-linecap="round"/><path d="M106 67.6L111 58.9" stroke="rgba(60,40,6,.45)" stroke-width="1.6" stroke-linecap="round"/><path d="M110.4 72L119.1 67" stroke="rgba(60,40,6,.45)" stroke-width="1.6" stroke-linecap="round"/><path d="M112 78L122 78" stroke="rgba(60,40,6,.45)" stroke-width="1.6" stroke-linecap="round"/><path d="M110.4 84L119.1 89" stroke="rgba(60,40,6,.45)" stroke-width="1.6" stroke-linecap="round"/><path d="M106 88.4L111 97.1" stroke="rgba(60,40,6,.45)" stroke-width="1.6" stroke-linecap="round"/><path d="M100 90L100 100" stroke="rgba(60,40,6,.45)" stroke-width="1.6" stroke-linecap="round"/><path d="M94 88.4L89 97.1" stroke="rgba(60,40,6,.45)" stroke-width="1.6" stroke-linecap="round"/><path d="M89.6 84L80.9 89" stroke="rgba(60,40,6,.45)" stroke-width="1.6" stroke-linecap="round"/><path d="M88 78L78 78" stroke="rgba(60,40,6,.45)" stroke-width="1.6" stroke-linecap="round"/><path d="M89.6 72L80.9 67" stroke="rgba(60,40,6,.45)" stroke-width="1.6" stroke-linecap="round"/><path d="M94 67.6L89 58.9" stroke="rgba(60,40,6,.45)" stroke-width="1.6" stroke-linecap="round"/><path d="M100 66l9 12-9 14-9-14z" fill="rgba(255,255,255,.55)" stroke="rgba(60,40,6,.4)"/><path d="M82 62a28 28 0 0 1 14-10" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg></div>
-  <div class="ped plinth" aria-hidden="true"></div>
-  <div class="plaque">
-    <p class="cat">Collection piece 03</p>
-    <h3>[Item name — placeholder]</h3>
-    <p class="ph"><span class="tag">Placeholder</span> Name · era · origin · condition</p>
-    <button class="enq" type="button" data-interest="Collection pieces">Enquire <span aria-hidden="true">→</span></button>
-  </div>
-</article>
-    </div>
   </div>
 </section>
 
@@ -333,7 +357,7 @@
       <p class="lede rv">CarbonVault.ai is an independent company founded by Dillon Alfinito.</p>
       <p class="body rv"><span class="tag">Placeholder</span> [Company description to come: what CarbonVault offers, who it serves, how membership works, and what makes it different. Dillon to provide.]</p>
       <div class="team rv" aria-label="Team">
-        <div class="person"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="11" fill="url(#gSteel)"/><path d="M10 58c2-14 12-20 22-20s20 6 22 20z" fill="url(#gSteel)"/></svg></div><div><h3>Dillon Alfinito</h3><p>Founder</p></div></div>
+        <div class="person"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="11" fill="url(#gChrome)"/><path d="M10 58c2-14 12-20 22-20s20 6 22 20z" fill="url(#gChrome)"/></svg></div><div><h3>Dillon Alfinito</h3><p>Founder</p></div></div>
         <div class="person ghost"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="11" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><path d="M10 58c2-14 12-20 22-20s20 6 22 20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></svg></div><div><h3>[Team member]</h3><p><span class="tag">Placeholder</span></p></div></div>
         <div class="person ghost"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="11" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><path d="M10 58c2-14 12-20 22-20s20 6 22 20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></svg></div><div><h3>[Team member]</h3><p><span class="tag">Placeholder</span></p></div></div>
       </div>
@@ -344,9 +368,10 @@
         <div><dt>Name</dt><dd>CarbonVault.ai</dd></div>
         <div><dt>Founder</dt><dd>Dillon Alfinito</dd></div>
         <div><dt>Status</dt><dd>Independent company</dd></div>
+        <div><dt>Focus</dt><dd>Graded collectibles and vault treasures</dd></div>
         <div><dt>Founded</dt><dd><span class="tag">Placeholder</span> [Year]</dd></div>
         <div><dt>Headquarters</dt><dd><span class="tag">Placeholder</span> [City, country]</dd></div>
-        <div><dt>Focus</dt><dd><span class="tag">Placeholder</span> [Diamonds · metals · collection — to confirm]</dd></div>
+        <div><dt>Grading partners</dt><dd><span class="tag">Placeholder</span> [If any]</dd></div>
         <div><dt>Patents / licences</dt><dd><span class="tag">Placeholder</span> [If any]</dd></div>
       </dl>
     </aside>
@@ -361,16 +386,16 @@
       <h2 id="acc-h" class="rv">This is not <em>for everyone.</em></h2>
       <p class="lede rv">Access to the vault is by request. Tell us who you are and what you’re looking for; a request puts you on the list.</p>
       <div class="card3d rv" id="card" aria-hidden="true"><div class="card-in"><svg viewBox="0 0 400 252" aria-hidden="true" focusable="false">
-<rect x="1" y="1" width="398" height="250" rx="18" fill="url(#gCarbon)" stroke="url(#gGoldFront)" stroke-width="1.5"/>
+<rect x="1" y="1" width="398" height="250" rx="18" fill="url(#gCarbon)" stroke="url(#gViolet)" stroke-width="1.5"/>
 <rect x="1" y="1" width="398" height="250" rx="18" fill="url(#cardWeave)"/>
-<rect x="8" y="8" width="384" height="236" rx="12" fill="none" stroke="rgba(224,190,100,.28)"/>
-<g transform="translate(34 34)"><circle cx="16" cy="16" r="14" fill="none" stroke="url(#gGoldTop)" stroke-width="2"/><path d="M16 6l8 8-8 13-8-13z" fill="none" stroke="#eef2f7" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 14h16" stroke="#eef2f7" stroke-width="1.2"/></g>
-<text x="76" y="58" font-family="Cormorant Garamond,serif" font-size="22" font-weight="600" fill="url(#gGoldTop)" letter-spacing="1">CarbonVault</text>
+<rect x="8" y="8" width="384" height="236" rx="12" fill="none" stroke="rgba(167,139,250,.35)"/>
+<g transform="translate(34 34)"><circle cx="16" cy="16" r="14" fill="none" stroke="url(#gViolet)" stroke-width="2"/><path d="M16 6l8 8-8 13-8-13z" fill="none" stroke="#eef2f7" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 14h16" stroke="#eef2f7" stroke-width="1.2"/></g>
+<text x="76" y="58" font-family="Cormorant Garamond,serif" font-size="22" font-weight="600" fill="url(#gChrome)" letter-spacing="1">CarbonVault</text>
 <text x="366" y="56" text-anchor="end" font-family="Inter,sans-serif" font-size="9" font-weight="600" letter-spacing="3" fill="#aeb2bc">MEMBER</text>
 <rect x="34" y="110" width="52" height="38" rx="6" fill="url(#gGoldFront)" stroke="rgba(255,255,255,.4)"/><path d="M34 129h52M60 110v38M34 119h14M72 119h14M34 139h14M72 139h14" stroke="rgba(60,40,6,.45)" fill="none"/>
 <text x="34" y="190" font-family="Inter,sans-serif" font-size="15" font-weight="500" letter-spacing="5" fill="#dfe3ea">No. ····  ····</text>
 <text x="34" y="222" font-family="Inter,sans-serif" font-size="10" font-weight="600" letter-spacing="3" fill="#8a8f9b">YOUR NAME HERE</text>
-<g transform="translate(300 150)"><path d="M40 6l34 34-34 58-34-58z" fill="none" stroke="url(#gGoldTop)" stroke-opacity=".9" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 40h68M40 6l-12 34 12 58 12-58z" stroke="url(#gGoldTop)" stroke-opacity=".55" fill="none"/></g>
+<g transform="translate(300 150)"><path d="M40 6l34 34-34 58-34-58z" fill="none" stroke="url(#gViolet)" stroke-opacity=".95" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 40h68M40 6l-12 34 12 58 12-58z" stroke="url(#gViolet)" stroke-opacity=".6" fill="none"/></g>
 <rect x="1" y="1" width="398" height="250" rx="18" fill="url(#cardSheen)"/>
 </svg></div></div>
       <p class="body rv"><span class="tag">Placeholder</span> [Membership tiers, benefits, review process and pricing — to be defined and confirmed. The card above is illustrative.]</p>
@@ -380,13 +405,13 @@
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120"><p class="err" id="e-name" role="alert"></p></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200"><p class="err" id="e-email" role="alert"></p></div>
       <div class="field"><label for="f-interest">I’m interested in</label>
-        <div class="sel"><select id="f-interest" name="interest"><option value="">Select (optional)</option><option>Diamonds</option><option>Gold</option><option>Platinum</option><option>Silver</option><option>Collection pieces</option><option>Partnership</option><option>Press</option><option>Something else</option></select></div>
+        <div class="sel"><select id="f-interest" name="interest"><option value="">Select (optional)</option><option>Graded cards &amp; TCG</option><option>Diamonds</option><option>Gold &amp; metals</option><option>Crowns &amp; treasures</option><option>Partnership</option><option>Press</option><option>Something else</option></select></div>
         <p class="err" id="e-interest" role="alert"></p></div>
       <div class="field"><label for="f-message">Message <span class="opt">(optional)</span></label><textarea id="f-message" name="message" rows="4" maxlength="1500"></textarea></div>
       <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
       <label class="check"><input type="checkbox" id="f-consent" name="consent"><span class="box" aria-hidden="true"></span><span>I agree to be contacted about my request.</span></label>
       <p class="err" id="e-consent" role="alert"></p>
-      <button class="btn btn-gold btn-block" id="submit" type="submit">Request access</button>
+      <button class="btn btn-violet btn-block" id="submit" type="submit">Request access</button>
       <p class="status" id="status" role="status" aria-live="polite"></p>
       <noscript><p class="status show">JavaScript is needed to send this form. <span class="tag">Placeholder</span> Email: [contact email — to come].</p></noscript>
     </form>
@@ -398,10 +423,8 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="#top" aria-label="CarbonVault.ai — back to top">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#gGoldFront)" stroke-width="3.5"/><circle cx="32" cy="32" r="21" fill="url(#gFace)"/><path d="M32 16l11 11-11 19-11-19z" fill="none" stroke="url(#gGoldTop)" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 27h22" stroke="url(#gGoldTop)" stroke-width="2"/></svg>
-          <span class="wm">Carbon<b>Vault</b><i>.ai</i></span></a>
-        <p class="small">A private vault. This is not for everyone.</p>
+        <a class="brand" href="#top" aria-label="CarbonVault.ai — back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#gChrome)" stroke-width="3.5"/><circle cx="32" cy="32" r="21" fill="url(#gFace)"/><path d="M32 16l11 11-11 19-11-19z" fill="none" stroke="url(#gViolet)" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 27h22" stroke="url(#gViolet)" stroke-width="2"/></svg><span class="wm">Carbon<b>Vault</b><i>.ai</i></span></a>
+        <p class="small">A luxury vault for graded collectibles. This is not for everyone.</p>
       </div>
       <div>
         <h3>Contact</h3>
@@ -414,10 +437,10 @@
       </div>
       <div>
         <h3>Explore</h3>
-        <ul class="plain"><li><a href="#vault">The vault</a></li><li><a href="#collection">Collection</a></li><li><a href="#about">About</a></li><li><a href="#access">Request access</a></li></ul>
+        <ul class="plain"><li><a href="#collection">Collection</a></li><li><a href="#capsules">Capsules</a></li><li><a href="#treasures">Treasures</a></li><li><a href="#access">Request access</a></li></ul>
       </div>
     </div>
-    <p class="legal">© <span id="yr">2026</span> CarbonVault.ai. All rights reserved. <span class="tag">Placeholder</span> [Terms · Privacy — to come]. Artwork on this site is illustrative; nothing here is an offer to sell or a statement of value.</p>
+    <p class="legal">© <span id="yr">2026</span> CarbonVault.ai. All rights reserved. <span class="tag">Placeholder</span> [Terms · Privacy — to come]. Artwork on this site is illustrative concept art; nothing here is an offer to sell, a listing, a grade, or a statement of value. Third-party names and characters that appear in concept renders belong to their owners.</p>
   </div>
 </footer>
 <script src="/app.js" defer></script>
