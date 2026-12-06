@@ -1,0 +1,25 @@
+// wrangler.jsonc — CarbonVault.ai
+{
+  "name": "carbonvault",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-03-07",
+  "workers_dev": true,
+  // The site lives in ./public (static assets). Only /api/* runs the Worker first.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Waitlist / access requests. Create with:
+  //   npx wrangler kv namespace create REQUESTS_KV   (this deployment uses the namespace "carbonvault-requests")
+  // and paste the id below.
+  "kv_namespaces": [
+    { "binding": "REQUESTS_KV", "id": "715e01c0c6a6460787ba78673d77a410" }
+  ],
+  "vars": {
+    "REQUESTS_PER_HOUR": "5"
+  },
+  // Optional secret (never in this file): ADMIN_TOKEN — enables GET /api/admin/requests
+  "observability": { "enabled": true }
+}

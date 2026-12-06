@@ -1,0 +1,6 @@
+node_modules
+.wrangler
+.dev.vars
+*.log
+public/fonts/*.woff2
+public/og.jpg
