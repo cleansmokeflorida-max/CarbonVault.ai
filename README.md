@@ -1,6 +1,6 @@
 # CarbonVault.ai
 
-An independent company site: a luxury **vault for graded collectibles** (sports cards, Pokémon, TCG) plus vault treasures (diamonds, gold, a crown). A chrome-and-violet vault door opens onto the hero render; a DNA-helix carousel of glass capsules holds placeholder slots (“Your slab here”); an exclusive-access request flow stores submissions in KV.
+An independent company site: a luxury **vault for graded collectibles** (sports cards, Pokémon, TCG) plus vault treasures (diamonds, gold, a crown). A chrome-and-violet vault door opens onto the hero render; a DNA-helix carousel of glass capsules holds placeholder slots (“Your slab here”); a Creator DNA section gives every creator a showcase house and a DNA strain (elite card in the center capsule, other slabs around it), with a three-level zoom explorer on the DNA chart, points-and-level progress, and a preview house-items store; an exclusive-access request flow stores submissions in KV.
 
 > **Independent of TechSesh.** CarbonVault.ai is its own company and its own repo. Theme: deep black, electric violet glow, polished chrome, gold highlights, crystal facets, DNA-helix motifs.
 
@@ -9,7 +9,7 @@ An independent company site: a luxury **vault for graded collectibles** (sports 
 | Real | Placeholder (clearly tagged on the page) |
 | --- | --- |
 | Name: CarbonVault.ai · Founder: Dillon Alfinito · Independent company | Company description, founding year, HQ, focus, patents |
-| Vault-door experience, DNA-helix capsule carousel, treasures gallery, access form, KV storage | All products, specifications and prices; every capsule slot (“Your slab here”) |
+| Vault-door experience, DNA-helix capsule carousel, Creator DNA explorer, treasures gallery, access form, KV storage | All products, specifications and prices; every capsule slot (“Your slab here”); house-item prices (labeled as examples); sample creators on the DNA chart |
 | Brand tone: “This is not for everyone.” | Real collection items (3 slots) · team members · membership tiers/benefits |
 | | Contact email / press contact / address · Terms · Privacy |
 
