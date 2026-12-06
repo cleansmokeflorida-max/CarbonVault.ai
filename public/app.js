@@ -1,4 +1,4 @@
-/* CarbonVault.ai — vault door, gallery filter, access form. No dependencies. */
+/* CarbonVault.ai — vault door, DNA helix carousel, gallery filter, access form. No dependencies. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -51,7 +51,7 @@
   // "Open the vault": scroll to where the door is fully open and the gallery begins
   $("#open").addEventListener("click", (e) => {
     e.preventDefault();
-    const target = reduced ? $("#vault") : null;
+    const target = reduced ? $("#collection") : null;
     if (target) { target.scrollIntoView(); return; }
     const y = gate.offsetTop + gate.offsetHeight - innerHeight + 2;
     scrollTo({ top: y, behavior: "smooth" });
@@ -78,7 +78,7 @@
         if (p.y < -10) Object.assign(p, mk(false));
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
         const a = p.a * (.6 + Math.sin(p.t * 2) * .4);
-        g.addColorStop(0, `rgba(255,232,160,${a})`); g.addColorStop(1, "rgba(255,232,160,0)");
+        g.addColorStop(0, `rgba(216,180,254,${a})`); g.addColorStop(1, "rgba(216,180,254,0)");
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.283); ctx.fill();
       }
       requestAnimationFrame(frame);
@@ -94,7 +94,7 @@
   } else rv.forEach((n) => n.classList.add("in"));
 
   /* ---- gallery filter ---- */
-  const chips = $$(".chip"), items = $$("#shelf .stand, #caseRow .case"), empty = $("#empty");
+  const chips = $$(".chip"), items = $$("#shelf .stand"), empty = $("#empty");
   chips.forEach((c) => c.addEventListener("click", () => {
     chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
     const f = c.dataset.f;
@@ -104,13 +104,118 @@
       it.hidden = !show;
       if (show) { n++; it.classList.add("in"); }
     });
-    $("#shelf").hidden = ![...$$("#shelf .stand")].some((s) => !s.hidden);
     empty.hidden = n > 0;
   }));
 
+
+  /* ---- DNA helix carousel: strands on canvas, capsules positioned in JS ---- */
+  const hs = $("#helixStage"), capsEl = $$("#caps .cap"), cB = $("#hxBack"), cF = $("#hxFront"), playBtn = $("#play");
+  if (hs && cB && cF) {
+    const R = 230, P = 240, F = 1150, TILT = 9 * Math.PI / 180, RAD = Math.PI / 180;
+    const ctxB = cB.getContext("2d"), ctxF = cF.getContext("2d");
+    let W = 0, H = 0, k = 1, dpr = 1;
+    let rot = 0, target = null, auto = !reduced, hover = false, visible = false, last = 0, dragging = false, dragX = 0, moved = 0, raf = 0;
+
+    // crystal sprites (violet / blue), pre-rendered once
+    const sprite = (c1, c2) => {
+      const s = document.createElement("canvas"); s.width = s.height = 64; const g = s.getContext("2d");
+      const halo = g.createRadialGradient(32, 32, 2, 32, 32, 32); halo.addColorStop(0, "rgba(216,180,254,.55)"); halo.addColorStop(1, "rgba(168,85,247,0)");
+      g.fillStyle = halo; g.fillRect(0, 0, 64, 64);
+      const grad = g.createLinearGradient(14, 8, 50, 56); grad.addColorStop(0, "#ffffff"); grad.addColorStop(.45, c1); grad.addColorStop(1, c2);
+      g.beginPath(); g.moveTo(32, 12); g.lineTo(48, 28); g.lineTo(32, 52); g.lineTo(16, 28); g.closePath();
+      g.fillStyle = grad; g.fill(); g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 1.2; g.stroke();
+      g.beginPath(); g.moveTo(16, 28); g.lineTo(48, 28); g.moveTo(32, 12); g.lineTo(26, 28); g.lineTo(32, 52); g.moveTo(32, 12); g.lineTo(38, 28); g.lineTo(32, 52);
+      g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = .8; g.stroke();
+      return s;
+    };
+    const SP = [sprite("#d8b4fe", "#7c3aed"), sprite("#bfdbfe", "#6d28d9")];
+
+    const size = () => {
+      dpr = Math.min(2, devicePixelRatio || 1); W = hs.clientWidth; H = hs.clientHeight;
+      k = Math.max(.5, Math.min(1.05, W / 780, H / 640));
+      for (const c of [cB, cF]) { c.width = W * dpr; c.height = H * dpr; c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0); }
+      render();
+    };
+    // project a point on the helix: angle (deg, includes rotation), height in px
+    const proj = (th, y) => {
+      const t = th * RAD, x = R * Math.sin(t), z = R * Math.cos(t);
+      const yy = y * Math.cos(TILT) + z * Math.sin(TILT), sc = F / (F - z);
+      return { x: W / 2 + x * sc * k, y: H * .5 + yy * sc * k, s: sc * k, d: (Math.cos(t) + 1) / 2, z };
+    };
+    const hy = (u) => (u / 360 - .875) * P;
+
+    const render = () => {
+      if (!W) return;
+      ctxB.clearRect(0, 0, W, H); ctxF.clearRect(0, 0, W, H);
+      // rungs
+      ctxB.lineWidth = 1;
+      for (let u = -90; u <= 720; u += 22.5) {
+        const a = proj(u + rot, hy(u)), b = proj(u + 180 + rot, hy(u));
+        ctxB.strokeStyle = `rgba(196,161,255,${.1 + .22 * Math.min(a.d, b.d) + .1})`;
+        ctxB.beginPath(); ctxB.moveTo(a.x, a.y); ctxB.lineTo(b.x, b.y); ctxB.stroke();
+      }
+      // strands
+      for (let st = 0; st < 2; st++) {
+        for (let u = -100; u <= 730; u += 3) {
+          const p = proj(u + st * 180 + rot, hy(u));
+          const sz = 11.5 * p.s, ctx = p.z >= 0 ? ctxF : ctxB;
+          ctx.globalAlpha = .3 + .7 * p.d;
+          ctx.drawImage(SP[st], p.x - sz * 1.15, p.y - sz * 1.15, sz * 2.3, sz * 2.3);
+        }
+      }
+      ctxB.globalAlpha = ctxF.globalAlpha = 1;
+      // capsules
+      for (const el of capsEl) {
+        const a = +el.dataset.a, p = proj(a + rot, hy(a));
+        el.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) scale(${(p.s * .98).toFixed(3)})`;
+        el.style.opacity = (.35 + .65 * p.d).toFixed(2);
+        el.style.zIndex = p.d > .86 ? 30 : Math.round(p.d * 10);
+        el.style.pointerEvents = p.d < .3 ? "none" : "auto";
+        el.tabIndex = 0;
+      }
+    };
+    const frame = (t) => {
+      raf = 0; if (!visible) return;
+      const dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t;
+      if (target !== null) {
+        const d = target - rot;
+        if (Math.abs(d) < .15) { rot = target; target = null; } else rot += d * Math.min(1, dt * 6);
+      } else if (auto && !hover && !dragging && !reduced) rot += dt * 7;
+      else { /* idle */ }
+      render();
+      if (target !== null || (auto && !hover && !dragging && !reduced) || dragging) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(frame); } };
+    const syncBtn = () => { playBtn.setAttribute("aria-pressed", String(!auto)); playBtn.setAttribute("aria-label", auto ? "Pause rotation" : "Start rotation"); };
+    syncBtn();
+    const step = (dir) => { if (reduced) { rot += dir * 90; render(); } else { target = (target === null ? rot : target) + dir * 90; kick(); } };
+    $("#prev").addEventListener("click", () => step(-1));
+    $("#next").addEventListener("click", () => step(1));
+    playBtn.addEventListener("click", () => { auto = !auto; syncBtn(); kick(); });
+    hs.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+    hs.addEventListener("pointerleave", () => { hover = false; kick(); });
+    hs.addEventListener("pointerdown", (e) => { dragging = true; moved = 0; dragX = e.clientX; target = null; hs.classList.add("drag"); kick(); });
+    addEventListener("pointermove", (e) => { if (!dragging) return; const dx = e.clientX - dragX; dragX = e.clientX; moved += Math.abs(dx); rot += dx * .45; render(); });
+    const endDrag = () => { dragging = false; hs.classList.remove("drag"); kick(); };
+    addEventListener("pointerup", endDrag); addEventListener("pointercancel", endDrag);
+    hs.addEventListener("click", (e) => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); moved = 0; } }, true);
+    hs.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1); });
+    // focusing a capsule brings it to the front
+    capsEl.forEach((el) => el.addEventListener("focus", () => {
+      hover = true;
+      const a = +el.dataset.a, cur = (target === null ? rot : target);
+      const want = -a, n = Math.round((cur - want) / 360);
+      target = want + n * 360; if (reduced) { rot = target; target = null; render(); } else kick();
+    }));
+    capsEl.forEach((el) => el.addEventListener("blur", () => { hover = false; }));
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(hs);
+    addEventListener("resize", size);
+    size();
+  }
+
   /* ---- enquire buttons preselect the form ---- */
   const sel = $("#f-interest");
-  $$(".enq").forEach((b) => b.addEventListener("click", () => {
+  $$(".enq, .cap").forEach((b) => b.addEventListener("click", () => {
     sel.value = b.dataset.interest || "";
     $("#access").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
     setTimeout(() => $("#f-name").focus({ preventScroll: true }), reduced ? 0 : 600);

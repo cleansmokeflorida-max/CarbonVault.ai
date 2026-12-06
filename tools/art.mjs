@@ -16,9 +16,11 @@ export const defs = () => `<svg class="defs" width="0" height="0" aria-hidden="t
 <linearGradient id="gGemC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9fb"/><stop offset="1" stop-color="#3d86bd"/></linearGradient>
 <linearGradient id="gGemD" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8cc7ee"/><stop offset="1" stop-color="#f4fbff"/></linearGradient>
 <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3e8ee"/><stop offset=".5" stop-color="#8a929e"/><stop offset="1" stop-color="#3a4049"/></linearGradient>
-<linearGradient id="gCarbon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2e33"/><stop offset="1" stop-color="#0d0e10"/></linearGradient>
-<radialGradient id="gDial" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#4a515c"/><stop offset=".6" stop-color="#252a31"/><stop offset="1" stop-color="#14171b"/></radialGradient>
-<radialGradient id="gFace" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#2a2f37"/><stop offset="1" stop-color="#0b0d10"/></radialGradient>
+<linearGradient id="gCarbon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2342"/><stop offset="1" stop-color="#0a0714"/></linearGradient>
+<linearGradient id="gViolet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d5ff"/><stop offset=".45" stop-color="#a855f7"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+<linearGradient id="gChrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#9ea3ba"/><stop offset=".55" stop-color="#e7e9f6"/><stop offset=".8" stop-color="#5b5f7a"/><stop offset="1" stop-color="#cfd2e6"/></linearGradient>
+<radialGradient id="gDial" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#4a3f78"/><stop offset=".6" stop-color="#241c42"/><stop offset="1" stop-color="#0d0919"/></radialGradient>
+<radialGradient id="gFace" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#2a2048"/><stop offset="1" stop-color="#07050e"/></radialGradient>
 </defs></svg>`;
 
 const shadow = `<ellipse cx="100" cy="118" rx="84" ry="8" fill="rgba(0,0,0,.55)"/>`;
@@ -112,13 +114,13 @@ export function dialSvg() {
   for (let i = 0; i < 100; i++) {
     const a = (i * 3.6 * Math.PI) / 180, major = i % 10 === 0, mid = i % 5 === 0;
     const r1 = major ? 122 : mid ? 127 : 131, r2 = 137;
-    t += `<path d="M${R(150 + r1 * Math.sin(a))} ${R(150 - r1 * Math.cos(a))}L${R(150 + r2 * Math.sin(a))} ${R(150 - r2 * Math.cos(a))}" stroke="${major ? "#f0d27a" : "#c8ced8"}" stroke-width="${major ? 2 : 1}" stroke-linecap="round"/>`;
-    if (major) t += `<text x="${R(150 + 108 * Math.sin(a))}" y="${R(150 - 108 * Math.cos(a) + 4)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#dfe3ea">${i}</text>`;
+    t += `<path d="M${R(150 + r1 * Math.sin(a))} ${R(150 - r1 * Math.cos(a))}L${R(150 + r2 * Math.sin(a))} ${R(150 - r2 * Math.cos(a))}" stroke="${major ? "#d8b4fe" : "#c9cde0"}" stroke-width="${major ? 2 : 1}" stroke-linecap="round"/>`;
+    if (major) t += `<text x="${R(150 + 108 * Math.sin(a))}" y="${R(150 - 108 * Math.cos(a) + 4)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#ede9fe">${i}</text>`;
   }
-  return `<svg viewBox="0 0 300 300" aria-hidden="true" focusable="false"><circle cx="150" cy="150" r="146" fill="url(#gDial)" stroke="url(#gGoldFront)" stroke-width="2"/><circle cx="150" cy="150" r="140" fill="none" stroke="rgba(255,255,255,.1)"/>${t}
-<circle cx="150" cy="150" r="82" fill="url(#gFace)" stroke="rgba(224,190,100,.5)" stroke-width="1.5"/>
-<g fill="none" stroke="url(#gSteel)" stroke-width="7" stroke-linecap="round"><path d="M150 150L150 78"/><path d="M150 150L212 186"/><path d="M150 150L88 186"/></g>
-<g fill="url(#gGoldTop)"><circle cx="150" cy="74" r="8"/><circle cx="215" cy="188" r="8"/><circle cx="85" cy="188" r="8"/></g>
+  return `<svg viewBox="0 0 300 300" aria-hidden="true" focusable="false"><circle cx="150" cy="150" r="146" fill="url(#gDial)" stroke="url(#gChrome)" stroke-width="2.5"/><circle cx="150" cy="150" r="140" fill="none" stroke="rgba(167,139,250,.35)"/>${t}
+<circle cx="150" cy="150" r="82" fill="url(#gFace)" stroke="rgba(167,139,250,.7)" stroke-width="1.5"/>
+<g fill="none" stroke="url(#gChrome)" stroke-width="7" stroke-linecap="round"><path d="M150 150L150 78"/><path d="M150 150L212 186"/><path d="M150 150L88 186"/></g>
+<g fill="url(#gViolet)"><circle cx="150" cy="74" r="8"/><circle cx="215" cy="188" r="8"/><circle cx="85" cy="188" r="8"/></g>
 <circle cx="150" cy="150" r="30" fill="url(#gGoldFront)" stroke="url(#gGoldTop)" stroke-width="2"/><circle cx="150" cy="150" r="22" fill="url(#gFace)"/>
 <path d="M150 134l12 12-12 18-12-18z" fill="none" stroke="url(#gGoldTop)" stroke-width="2" stroke-linejoin="round"/><path d="M138 146h24" stroke="url(#gGoldTop)" stroke-width="1.5"/></svg>`;
 }
@@ -133,16 +135,29 @@ ${f("10,70 55,70 100,172", "gGemC")}${f("55,70 100,70 100,172", "gGemA", .95)}${
 
 export function membershipCard() {
   return `<svg viewBox="0 0 400 252" aria-hidden="true" focusable="false">
-<rect x="1" y="1" width="398" height="250" rx="18" fill="url(#gCarbon)" stroke="url(#gGoldFront)" stroke-width="1.5"/>
+<rect x="1" y="1" width="398" height="250" rx="18" fill="url(#gCarbon)" stroke="url(#gViolet)" stroke-width="1.5"/>
 <rect x="1" y="1" width="398" height="250" rx="18" fill="url(#cardWeave)"/>
-<rect x="8" y="8" width="384" height="236" rx="12" fill="none" stroke="rgba(224,190,100,.28)"/>
-<g transform="translate(34 34)"><circle cx="16" cy="16" r="14" fill="none" stroke="url(#gGoldTop)" stroke-width="2"/><path d="M16 6l8 8-8 13-8-13z" fill="none" stroke="#eef2f7" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 14h16" stroke="#eef2f7" stroke-width="1.2"/></g>
-<text x="76" y="58" font-family="Cormorant Garamond,serif" font-size="22" font-weight="600" fill="url(#gGoldTop)" letter-spacing="1">CarbonVault</text>
+<rect x="8" y="8" width="384" height="236" rx="12" fill="none" stroke="rgba(167,139,250,.35)"/>
+<g transform="translate(34 34)"><circle cx="16" cy="16" r="14" fill="none" stroke="url(#gViolet)" stroke-width="2"/><path d="M16 6l8 8-8 13-8-13z" fill="none" stroke="#eef2f7" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 14h16" stroke="#eef2f7" stroke-width="1.2"/></g>
+<text x="76" y="58" font-family="Cormorant Garamond,serif" font-size="22" font-weight="600" fill="url(#gChrome)" letter-spacing="1">CarbonVault</text>
 <text x="366" y="56" text-anchor="end" font-family="Inter,sans-serif" font-size="9" font-weight="600" letter-spacing="3" fill="#aeb2bc">MEMBER</text>
 <rect x="34" y="110" width="52" height="38" rx="6" fill="url(#gGoldFront)" stroke="rgba(255,255,255,.4)"/><path d="M34 129h52M60 110v38M34 119h14M72 119h14M34 139h14M72 139h14" stroke="rgba(60,40,6,.45)" fill="none"/>
 <text x="34" y="190" font-family="Inter,sans-serif" font-size="15" font-weight="500" letter-spacing="5" fill="#dfe3ea">No. ····  ····</text>
 <text x="34" y="222" font-family="Inter,sans-serif" font-size="10" font-weight="600" letter-spacing="3" fill="#8a8f9b">YOUR NAME HERE</text>
-<g transform="translate(300 150)"><path d="M40 6l34 34-34 58-34-58z" fill="none" stroke="url(#gGoldTop)" stroke-opacity=".9" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 40h68M40 6l-12 34 12 58 12-58z" stroke="url(#gGoldTop)" stroke-opacity=".55" fill="none"/></g>
+<g transform="translate(300 150)"><path d="M40 6l34 34-34 58-34-58z" fill="none" stroke="url(#gViolet)" stroke-opacity=".95" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 40h68M40 6l-12 34 12 58 12-58z" stroke="url(#gViolet)" stroke-opacity=".6" fill="none"/></g>
 <rect x="1" y="1" width="398" height="250" rx="18" fill="url(#cardSheen)"/>
 </svg>`;
 }
+
+export function crown() {
+  return wrap(`<ellipse cx="100" cy="118" rx="60" ry="7" fill="rgba(0,0,0,.55)"/>
+<path d="M40 100V54l30 22 30-36 30 36 30-22v46z" fill="url(#gGoldFront)" stroke="url(#gGoldTop)" stroke-width="2" stroke-linejoin="round"/>
+<path d="M40 100V54l30 22 30-36 30 36 30-22v46z" fill="url(#gGoldTop)" opacity=".18"/>
+<rect x="38" y="96" width="124" height="16" rx="4" fill="url(#gGoldTop)" stroke="rgba(60,40,6,.35)"/>
+<circle cx="40" cy="48" r="6" fill="url(#gGoldTop)"/><circle cx="100" cy="34" r="7" fill="url(#gGoldTop)"/><circle cx="160" cy="48" r="6" fill="url(#gGoldTop)"/>
+<circle cx="68" cy="104" r="4.5" fill="url(#gViolet)"/><circle cx="100" cy="104" r="5.5" fill="url(#gGemC)"/><circle cx="132" cy="104" r="4.5" fill="url(#gViolet)"/>
+<path d="M52 70l4 22M148 70l-4 22" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M74 66l6-8" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`);
+}
+export const miniCrown = () => `<svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M4 20V8l8 6 8-10 8 10 8-6v12z" fill="url(#gGoldFront)" stroke="url(#gGoldTop)" stroke-width="1.2" stroke-linejoin="round"/><circle cx="4" cy="6" r="2" fill="url(#gGoldTop)"/><circle cx="20" cy="2.5" r="2.2" fill="url(#gGoldTop)"/><circle cx="36" cy="6" r="2" fill="url(#gGoldTop)"/></svg>`;
+export const miniGem = () => `<svg viewBox="0 0 40 34" aria-hidden="true" focusable="false"><polygon points="2,12 11,2 29,2 38,12 20,32" fill="url(#gGemA)" stroke="rgba(255,255,255,.9)" stroke-width="1" stroke-linejoin="round"/><polygon points="2,12 38,12 20,32" fill="url(#gGemC)" opacity=".85"/><path d="M11 2l9 10 9-10M20 12v20" stroke="rgba(255,255,255,.7)" fill="none" stroke-width=".8"/></svg>`;
