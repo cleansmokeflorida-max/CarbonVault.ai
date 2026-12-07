@@ -43,6 +43,7 @@ let studs = "";
 for (let i = 0; i < 24; i++) studs += `<i style="--a:${i * 15}deg"></i>`;
 
 const HERO_ALT = "Concept render: a chrome-and-crystal vault inside a purple DNA helix, holding a graded football card on a glowing pedestal beside a gold crown, a diamond and gold bars.";
+const MARK = `<b>VAULT</b><sup>™</sup>`;
 const BRAND = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#gChrome)" stroke-width="3.5"/><circle cx="32" cy="32" r="21" fill="url(#gFace)"/><path d="M32 16l11 11-11 19-11-19z" fill="none" stroke="url(#gViolet)" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 27h22" stroke="url(#gViolet)" stroke-width="2"/></svg>`;
 const BOOT = `document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")`;
 const preloadSet = WIDTHS.hero.map((x) => `/img/hero-${x}.webp ${x}w`).join(", ");
@@ -52,14 +53,16 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>CarbonVault.ai — A luxury vault for graded collectibles. This is not for everyone.</title>
-<meta name="description" content="CarbonVault.ai — a luxury vault for graded collectibles: sports cards, Pokémon and trading cards, plus diamonds, gold and treasures. Request access.">
+<title>VAULT™ — A luxury vault for graded collectibles. This is not for everyone.</title>
+<meta name="description" content="VAULT™ — a luxury vault for graded collectibles: sports cards, Pokémon and trading cards, plus diamonds, gold and treasures. Request access.">
 <meta name="theme-color" content="#05030b">
 <meta property="og:type" content="website">
-<meta property="og:title" content="CarbonVault.ai — A luxury vault for graded collectibles">
+<meta property="og:site_name" content="VAULT™">
+<meta property="og:title" content="VAULT™ — A luxury vault for graded collectibles">
 <meta property="og:description" content="Graded cards, collectibles and treasures, sealed in glass and kept in light. This is not for everyone. Request access.">
 <meta property="og:image" content="/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VAULT™ — A luxury vault for graded collectibles">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" type="image/webp" imagesrcset="${preloadSet}" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" href="/fonts/CormorantGaramond-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -73,7 +76,7 @@ ${defs}
 <a class="skip" href="#collection">Skip to the collection</a>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="CarbonVault.ai — home">${BRAND}<span class="wm">Carbon<b>Vault</b><i>.ai</i></span></a>
+  <a class="brand" href="#top" aria-label="VAULT™ — home">${BRAND}<span class="wm">${MARK}</span></a>
   <nav class="links" id="links" aria-label="Primary">
     <a href="#collection">Collection</a><a href="#capsules">Capsules</a><a href="#creator-dna">Creator DNA</a><a href="#treasures">Treasures</a><a href="#about">About</a><a href="#access">Access</a><a href="#contact">Contact</a>
   </nav>
@@ -83,7 +86,7 @@ ${defs}
 
 <main id="top">
 <!-- ============ GATE: the vault door opens onto the hero render ============ -->
-<section class="gate" id="gate" aria-label="CarbonVault.ai">
+<section class="gate" id="gate" aria-label="VAULT™">
   <div class="stage" id="stage">
     <div class="bgimg">${pic("hero", "100vw", { eager: true, hi: true, w: 1455, h: 912, fallback: 960 })}</div>
     <div class="ambient" aria-hidden="true"></div>
@@ -104,7 +107,7 @@ ${defs}
         <div class="dial" id="dial">${A.dialSvg()}</div>
         <div class="pointer"></div>
         <div class="lamp" id="lamp"><i></i><span id="lampText">Locked</span></div>
-        <div class="plate">CARBONVAULT</div>
+        <div class="plate">VAULT</div>
       </div>
     </div>
 
@@ -112,7 +115,7 @@ ${defs}
 
     <div class="copy" id="copy">
       <p class="eyebrow"><span class="rule"></span>Private vault · Graded collectibles</p>
-      <h1 class="wordmark">Carbon<b>Vault</b><i>.ai</i></h1>
+      <h1 class="wordmark">${MARK}</h1>
       <p class="tag-serif">Graded cards, collectibles and treasures — sealed in glass, kept in light.</p>
       <p class="not-for">This is not for everyone.</p>
       <div class="cta">
@@ -133,7 +136,7 @@ ${defs}
     <p class="eyebrow rv"><span class="rule"></span>The collection</p>
     <div class="head">
       <h2 id="col-h" class="rv">Graded. Sealed.<br><em>On display.</em></h2>
-      <p class="lede rv">CarbonVault is a luxury vault for graded collectibles — sports cards, Pokémon and trading card games — alongside diamonds, gold and other treasures.</p>
+      <p class="lede rv">VAULT™ is a luxury vault for graded collectibles — sports cards, Pokémon and trading card games — alongside diamonds, gold and other treasures.</p>
     </div>
     <figure class="feature rv">
       ${pic("collection", "(min-width: 1240px) 1180px, 100vw", { alt: "Concept render: a double helix of crystal strands holding glass capsules on chrome and gold bases, each displaying a graded trading card.", w: 1500, h: 1194, fallback: 1000, cls: "feat-img" })}
@@ -177,7 +180,7 @@ ${creatorDnaSection(pic)}
     <p class="eyebrow rv"><span class="rule"></span>Treasures</p>
     <div class="head">
       <h2 id="vault-h" class="rv">Beyond the slabs,<br>the vault keeps its <em>treasures.</em></h2>
-      <p class="lede rv">Diamonds, gold, platinum, silver and a crown — the kinds of pieces CarbonVault is built to hold. The artwork is illustrative; real inventory, specifications and pricing are placeholders until confirmed.</p>
+      <p class="lede rv">Diamonds, gold, platinum, silver and a crown — the kinds of pieces VAULT™ is built to hold. The artwork is illustrative; real inventory, specifications and pricing are placeholders until confirmed.</p>
     </div>
 
     <div class="chips rv" role="group" aria-label="Filter the treasures">
@@ -209,8 +212,8 @@ ${creatorDnaSection(pic)}
     <div>
       <p class="eyebrow rv"><span class="rule"></span>About</p>
       <h2 id="about-h" class="rv">A vault is a promise <em>kept quietly.</em></h2>
-      <p class="lede rv">CarbonVault.ai is an independent company founded by Dillon Alfinito.</p>
-      <p class="body rv"><span class="tag">Placeholder</span> [Company description to come: what CarbonVault offers, who it serves, how membership works, and what makes it different. Dillon to provide.]</p>
+      <p class="lede rv">VAULT™ is an independent company founded by Dillon Alfinito.</p>
+      <p class="body rv"><span class="tag">Placeholder</span> [Company description to come: what VAULT™ offers, who it serves, how membership works, and what makes it different. Dillon to provide.]</p>
       <div class="team rv" aria-label="Team">
         <div class="person"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="11" fill="url(#gChrome)"/><path d="M10 58c2-14 12-20 22-20s20 6 22 20z" fill="url(#gChrome)"/></svg></div><div><h3>Dillon Alfinito</h3><p>Founder</p></div></div>
         <div class="person ghost"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="11" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><path d="M10 58c2-14 12-20 22-20s20 6 22 20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></svg></div><div><h3>[Team member]</h3><p><span class="tag">Placeholder</span></p></div></div>
@@ -220,7 +223,7 @@ ${creatorDnaSection(pic)}
     <aside class="facts rv" aria-label="Company facts">
       <h3>The company</h3>
       <dl>
-        <div><dt>Name</dt><dd>CarbonVault.ai</dd></div>
+        <div><dt>Name</dt><dd>VAULT™</dd></div>
         <div><dt>Founder</dt><dd>Dillon Alfinito</dd></div>
         <div><dt>Status</dt><dd>Independent company</dd></div>
         <div><dt>Focus</dt><dd>Graded collectibles and vault treasures</dd></div>
@@ -266,7 +269,7 @@ ${creatorDnaSection(pic)}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="#top" aria-label="CarbonVault.ai — back to top">${BRAND}<span class="wm">Carbon<b>Vault</b><i>.ai</i></span></a>
+        <a class="brand" href="#top" aria-label="VAULT™ — back to top">${BRAND}<span class="wm">${MARK}</span></a>
         <p class="small">A luxury vault for graded collectibles. This is not for everyone.</p>
       </div>
       <div>
@@ -283,7 +286,7 @@ ${creatorDnaSection(pic)}
         <ul class="plain"><li><a href="#collection">Collection</a></li><li><a href="#capsules">Capsules</a></li><li><a href="#creator-dna">Creator DNA</a></li><li><a href="#treasures">Treasures</a></li><li><a href="#access">Request access</a></li></ul>
       </div>
     </div>
-    <p class="legal">© <span id="yr">2026</span> CarbonVault.ai. All rights reserved. <span class="tag">Placeholder</span> [Terms · Privacy — to come]. Artwork on this site is illustrative concept art; nothing here is an offer to sell, a listing, a grade, or a statement of value. Third-party names and characters that appear in concept renders belong to their owners.</p>
+    <p class="legal">© <span id="yr">2026</span> VAULT™. All rights reserved. <span class="tag">Placeholder</span> [Terms · Privacy — to come]. Artwork on this site is illustrative concept art; nothing here is an offer to sell, a listing, a grade, or a statement of value. Third-party names and characters that appear in concept renders belong to their owners.</p>
   </div>
 </footer>
 <script src="/app.js" defer></script>
