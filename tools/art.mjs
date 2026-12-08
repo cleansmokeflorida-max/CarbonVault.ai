@@ -139,7 +139,7 @@ export function membershipCard() {
 <rect x="1" y="1" width="398" height="250" rx="18" fill="url(#cardWeave)"/>
 <rect x="8" y="8" width="384" height="236" rx="12" fill="none" stroke="rgba(167,139,250,.35)"/>
 <g transform="translate(34 34)"><circle cx="16" cy="16" r="14" fill="none" stroke="url(#gViolet)" stroke-width="2"/><path d="M16 6l8 8-8 13-8-13z" fill="none" stroke="#eef2f7" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 14h16" stroke="#eef2f7" stroke-width="1.2"/></g>
-<text x="76" y="58" font-family="Cormorant Garamond,serif" font-size="22" font-weight="600" fill="url(#gChrome)" letter-spacing="1">CarbonVault</text>
+<text x="76" y="58" font-family="Cormorant Garamond,serif" font-size="22" font-weight="600" fill="url(#gChrome)" letter-spacing="1">VAULT™</text>
 <text x="366" y="56" text-anchor="end" font-family="Inter,sans-serif" font-size="9" font-weight="600" letter-spacing="3" fill="#aeb2bc">MEMBER</text>
 <rect x="34" y="110" width="52" height="38" rx="6" fill="url(#gGoldFront)" stroke="rgba(255,255,255,.4)"/><path d="M34 129h52M60 110v38M34 119h14M72 119h14M34 139h14M72 139h14" stroke="rgba(60,40,6,.45)" fill="none"/>
 <text x="34" y="190" font-family="Inter,sans-serif" font-size="15" font-weight="500" letter-spacing="5" fill="#dfe3ea">No. ····  ····</text>
