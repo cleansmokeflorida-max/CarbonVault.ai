@@ -11,7 +11,7 @@
     "predeploy": "npm run restore && npm run bundle",
     "deploy": "wrangler deploy",
     "deploy:preview": "npm run restore && npm run bundle && wrangler deploy --config wrangler.preview.jsonc",
-    "build": "node tools/build.mjs && npm run bundle",
+    "build": "node tools/restore-binaries.mjs && node tools/build.mjs && npm run bundle",
     "check": "node tools/check-static.mjs",
     "typecheck": "tsc --noEmit"
   },

@@ -66,10 +66,14 @@ export function bootUi() {
   if (wheel) {
     let last = null;
     let armedTick = -1;
+    const rotor = wheel.querySelector(".wheel-rotor");
     const setDoor = (value, haptic) => {
       const prev = tour.door;
-      tour.door = Math.min(1, Math.max(0, value));
+      let next = Math.min(1, Math.max(0, value));
+      if (next >= 0.97) next = 1;
+      tour.door = next;
       wheel.setAttribute("aria-valuenow", String(Math.round(tour.door * 100)));
+      if (rotor) rotor.style.transform = `rotate(${tour.door * 360}deg)`;
       const step = Math.floor(tour.door * 12);
       if (haptic && step !== armedTick) {
         armedTick = step;
@@ -86,24 +90,35 @@ export function bootUi() {
         note.textContent = tour.door >= 1 ? "Bolts back. Door open." : tour.door > 0 ? "Turning. Bolts retracting." : "Locked.";
       }
     };
-    wheel.addEventListener("pointerdown", (e) => {
-      wheel.setPointerCapture(e.pointerId);
+    const angleOf = (x, y) => {
       const r = wheel.getBoundingClientRect();
-      last = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2));
-    });
-    wheel.addEventListener("pointermove", (e) => {
-      if (last == null || !wheel.hasPointerCapture(e.pointerId)) return;
-      const r = wheel.getBoundingClientRect();
-      const angle = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2));
+      return Math.atan2(y - (r.top + r.height / 2), x - (r.left + r.width / 2));
+    };
+    let dragging = false;
+    const turnTo = (angle) => {
+      if (last == null) { last = angle; return; }
       let delta = angle - last;
       if (delta > Math.PI) delta -= Math.PI * 2;
       if (delta < -Math.PI) delta += Math.PI * 2;
       last = angle;
       setDoor(tour.door + delta / (Math.PI * 2), true);
+    };
+    wheel.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      try { wheel.setPointerCapture(e.pointerId); } catch { /* iOS can refuse capture; moves still arrive */ }
+      last = angleOf(e.clientX, e.clientY);
     });
-    const release = () => { last = null; };
+    wheel.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      turnTo(angleOf(e.clientX, e.clientY));
+    });
+    const release = () => { dragging = false; last = null; };
     wheel.addEventListener("pointerup", release);
     wheel.addEventListener("pointercancel", release);
+    wheel.addEventListener("touchmove", (e) => {
+      if (!dragging) return;
+      e.preventDefault();
+    }, { passive: false });
     wheel.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); setDoor(tour.door + 0.08, true); }
       if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); setDoor(tour.door - 0.08, true); }

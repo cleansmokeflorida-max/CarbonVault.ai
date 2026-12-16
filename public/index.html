@@ -43,6 +43,7 @@
 </header>
 <p id="dbot-line" class="dbot-line" aria-live="polite">Dbot — Turn the wheel in a full circle. Six bolts, then the door swings.</p>
 <canvas id="gl" aria-hidden="true"></canvas>
+<p id="gl-note" class="gl-note" hidden></p>
 <main>
 <section id="door" data-room="door">
   <div class="scrim copy">
@@ -52,7 +53,7 @@
     <p id="door-state">Locked.</p>
   </div>
   <div class="wheel-dock">
-    <div id="wheel" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Vault wheel. Drag in a circle, or use the arrow keys."></div>
+    <div id="wheel" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Vault wheel. Drag in a circle, or use the arrow keys."><span class="wheel-rotor" aria-hidden="true"></span><span class="wheel-label">Turn the wheel</span></div>
     <div class="row">
       <button class="btn gold" id="open-door" type="button">Open without gesture</button>
       <button class="btn" id="reset-door" type="button">Reset lock</button>

@@ -600,14 +600,13 @@ export function start() {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: false, powerPreference: "high-performance" });
-  } catch {
-    document.documentElement.classList.add("no-gl");
-    return;
+  } catch (err) {
+    throw new Error("WebGL failed: " + (err && err.message ? err.message : "no context"));
   }
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  let pixel = Math.min(window.devicePixelRatio || 1, mobile ? 1 : 1.35);
+  renderer.toneMappingExposure = 1.12;
+  let pixel = Math.min(window.devicePixelRatio || 1, 1.5);
   renderer.setPixelRatio(pixel);
   renderer.setSize(window.innerWidth, window.innerHeight, false);
 
@@ -618,20 +617,15 @@ export function start() {
   const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = env;
   const map = marbleTexture();
-  const fancy = !mobile;
-  const glass = fancy
-    ? new THREE.MeshPhysicalMaterial({
-      color: 0xffffff, metalness: 0, roughness: 0.05, transmission: 1, thickness: 0.5,
-      ior: 1.5, iridescence: 1, iridescenceIOR: 1.3, iridescenceThicknessRange: [90, 400],
-      transparent: true, envMap: env,
-    })
-    : new THREE.MeshStandardMaterial({ color: 0xf4fbff, metalness: 0.1, roughness: 0.08, transparent: true, opacity: 0.42, envMap: env });
-  const crystal = fancy
-    ? new THREE.MeshPhysicalMaterial({
-      color: 0xd9f4ff, metalness: 0.04, roughness: 0.08, transmission: 0.92, thickness: 0.7,
-      ior: 1.45, iridescence: 0.85, transparent: true, envMap: env,
-    })
-    : glass;
+  const glass = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, metalness: 0, roughness: 0.04, transmission: 1, thickness: mobile ? 0.35 : 0.55,
+    ior: 1.5, iridescence: 1, iridescenceIOR: 1.35, iridescenceThicknessRange: [100, 420],
+    transparent: true, envMap: env, envMapIntensity: 1.4,
+  });
+  const crystal = new THREE.MeshPhysicalMaterial({
+    color: 0xd7f6ff, metalness: 0.02, roughness: 0.06, transmission: 0.94, thickness: 0.6,
+    ior: 1.45, iridescence: 0.9, transparent: true, envMap: env, envMapIntensity: 1.3,
+  });
   const mats = {
     env,
     gold: new THREE.MeshStandardMaterial({ color: 0xd4b15a, metalness: 0.92, roughness: 0.28, envMap: env }),
@@ -645,6 +639,10 @@ export function start() {
     glass,
     crystal,
   };
+  mats.gold.envMapIntensity = 1.45;
+  mats.bronze.envMapIntensity = 1.25;
+  mats.steel.envMapIntensity = 1.4;
+  mats.chrome.envMapIntensity = 1.5;
 
   scene.add(new THREE.HemisphereLight(0xfff3dd, 0x2a2118, 1.35));
   const sun = new THREE.DirectionalLight(0xffe0b0, 1.8);
@@ -687,6 +685,9 @@ export function start() {
   scene.add(dbot.group);
 
   let travelT = -1;
+  let shownDoor = 0;
+  let running = true;
+  let idleFrames = 0;
   addEventListener("vault-travel", () => {
     travelT = 0;
     ensure("travel");
@@ -749,14 +750,17 @@ export function start() {
     let z = c0.z + (c1.z - c0.z) * u;
     const lookY = c0.look + (c1.look - c0.look) * u;
     if (id0 === "door") z += tour.door * 0.6;
+    if (mobile && id0 === "door") z += 3.2;
     camPos.set(x, y, z);
     look.set(x, lookY, 0);
-    camera.position.lerp(camPos, 0.28);
+    const follow = 1 - Math.exp(-Math.max(dt, 0.016) * 3.4);
+    camera.position.lerp(camPos, follow);
     camera.lookAt(look);
     lamp.position.set(x + 1.5, y + 1.2, 2);
 
+    shownDoor += (tour.door - shownDoor) * (1 - Math.exp(-Math.max(dt, 0.016) * 7));
     const door = groups.get("door");
-    if (door && door.userData.setOpen) door.userData.setOpen(tour.door);
+    if (door && door.userData.setOpen) door.userData.setOpen(shownDoor);
     const hall = groups.get("hall");
     if (hall && hall.userData.panels) hall.userData.panels.visible = tour.glasses;
     const portals = groups.get("travel");
@@ -816,7 +820,7 @@ export function start() {
       dbot.update(t, true);
       if (travelT >= 1) travelT = -1;
     } else {
-      const goal = x + 1.5;
+      const goal = id0 === "door" ? x + 4.6 : x + 1.5;
       const gap = goal - dbot.group.position.x;
       const moving = Math.abs(gap) > 0.08;
       dbot.group.scale.setScalar(2.2);
@@ -831,21 +835,45 @@ export function start() {
     renderer.render(scene, camera);
     if (dt > 0.024) slow += 1;
     else slow = Math.max(0, slow - 1);
-    if (slow > 40 && pixel > 0.75) {
-      pixel = Math.max(0.75, pixel * 0.85);
+    if (slow > 40 && pixel > 0.8) {
+      pixel = Math.max(0.8, pixel * 0.85);
       renderer.setPixelRatio(pixel);
       slow = 0;
     }
+    const settled = camera.position.distanceTo(camPos) < 0.04 && Math.abs(shownDoor - tour.door) < 0.01 && travelT < 0;
+    const ambient = id0 === "helix" || id0 === "dirt" || id0 === "pool" || id0 === "motors" || id0 === "travel";
+    const snapping = tour.snapAt > 0 && performance.now() - tour.snapAt < 1700;
+    if (settled && !ambient && !snapping) idleFrames += 1;
+    else idleFrames = 0;
+    if (idleFrames > 20) {
+      running = false;
+      renderer.setAnimationLoop(null);
+    }
   };
 
+  const wake = () => {
+    if (document.hidden || running) return;
+    running = true;
+    idleFrames = 0;
+    renderer.setAnimationLoop(loop);
+  };
   renderer.setAnimationLoop(loop);
+  addEventListener("scroll", wake, { passive: true });
+  addEventListener("pointerdown", wake);
+  addEventListener("keydown", wake);
+  document.addEventListener("vault-travel", wake);
+  document.addEventListener("vault-assemble", wake);
   addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight, false);
+    wake();
   });
   document.addEventListener("visibilitychange", () => {
-    renderer.setAnimationLoop(document.hidden ? null : loop);
+    if (document.hidden) {
+      running = false;
+      renderer.setAnimationLoop(null);
+    } else wake();
   });
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
