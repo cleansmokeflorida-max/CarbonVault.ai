@@ -1,5 +1,5 @@
 // Builds public/index.html from the template below + original SVG art (tools/art.mjs).
-import { writeFileSync, readFileSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import * as A from "./art.mjs";
 import { creatorDnaSection } from "./creator-dna.mjs";
@@ -78,7 +78,7 @@ ${defs}
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="VAULT™ — home">${BRAND}<span class="wm">${MARK}</span></a>
   <nav class="links" id="links" aria-label="Primary">
-    <a href="#collection">Collection</a><a href="#capsules">Capsules</a><a href="#creator-dna">Creator DNA</a><a href="#treasures">Treasures</a><a href="#about">About</a><a href="#access">Access</a><a href="#contact">Contact</a>
+    <a href="/">Vault Sesh</a><a href="#collection">Collection</a><a href="#capsules">Capsules</a><a href="#creator-dna">Sesh DNA</a><a href="#treasures">Treasures</a><a href="#about">About</a><a href="#access">Access</a><a href="#contact">Contact</a>
   </nav>
   <a class="btn btn-violet btn-sm nav-cta" href="#access">Request access</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><span></span><span></span></button>
@@ -283,7 +283,7 @@ ${creatorDnaSection(pic)}
       </div>
       <div>
         <h3>Explore</h3>
-        <ul class="plain"><li><a href="#collection">Collection</a></li><li><a href="#capsules">Capsules</a></li><li><a href="#creator-dna">Creator DNA</a></li><li><a href="#treasures">Treasures</a></li><li><a href="#access">Request access</a></li></ul>
+        <ul class="plain"><li><a href="/">Vault Sesh</a></li><li><a href="#collection">Collection</a></li><li><a href="#capsules">Capsules</a></li><li><a href="#creator-dna">Sesh DNA</a></li><li><a href="#treasures">Treasures</a></li><li><a href="#access">Request access</a></li></ul>
       </div>
     </div>
     <p class="legal">© <span id="yr">2026</span> VAULT™. All rights reserved. <span class="tag">Placeholder</span> [Terms · Privacy — to come]. Artwork on this site is illustrative concept art; nothing here is an offer to sell, a listing, a grade, or a statement of value. Third-party names and characters that appear in concept renders belong to their owners.</p>
@@ -293,8 +293,9 @@ ${creatorDnaSection(pic)}
 </body>
 </html>
 `;
-writeFileSync(new URL("../public/index.html", import.meta.url), html);
-console.log("public/index.html", html.length, "bytes");
+mkdirSync(new URL("../public/collection/", import.meta.url), { recursive: true });
+writeFileSync(new URL("../public/collection/index.html", import.meta.url), html);
+console.log("public/collection/index.html", html.length, "bytes");
 
 // CSP: allow exactly this inline boot script by hash, nothing else inline for scripts.
 const hash = createHash("sha256").update(BOOT).digest("base64");

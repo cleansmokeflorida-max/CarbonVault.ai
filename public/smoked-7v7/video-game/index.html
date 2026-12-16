@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SMOKED 7v7 video game — preview</title>
+<meta name="description" content="SMOKED 7v7 lobby preview. Home and away slots. Assemble crew and enter field stay on this page.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/experience.css">
+<script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
+</head>
+<body class="tour">
+<a class="skip" href="#lobby">Skip to the lobby</a>
+<header class="topbar">
+  <a class="brand" href="/"><b>VAULT</b> SESH</a>
+  <nav class="tour-nav" aria-label="Field">
+    <a href="/">Tour</a>
+    <a href="/smoke-sesh">Smoke Sesh</a>
+    <a href="/smoked-7v7/card-game">Cards</a>
+    <a href="/tech-sesh" data-tech-label>TechSesh</a>
+    <a href="/collection">Collection</a>
+  </nav>
+</header>
+<main class="page">
+  <section id="lobby" data-lobby>
+    <p class="kicker">SMOKED 7v7 · Preview</p>
+    <h1>Inner lobby</h1>
+    <p>Home and away, seven slots each. This is not a live lobby. Assemble crew does not send an invite.</p>
+    <div class="slot-board">
+      <section><h2>Home</h2><ol>
+        <li data-slot="ready">Ready · Preview</li><li data-slot="ready">Ready · Preview</li><li data-slot="ready">Ready · Preview</li><li data-slot="ready">Ready · Preview</li>
+        <li data-slot="open">Open · Preview</li><li data-slot="open">Open · Preview</li><li data-slot="open">Open · Preview</li>
+      </ol></section>
+      <section><h2>Away</h2><ol>
+        <li data-slot="ready">Ready · Preview</li><li data-slot="ready">Ready · Preview</li><li data-slot="open">Open · Preview</li><li data-slot="open">Open · Preview</li>
+        <li data-slot="open">Open · Preview</li><li data-slot="open">Open · Preview</li><li data-slot="open">Open · Preview</li>
+      </ol></section>
+    </div>
+    <div class="row">
+      <button class="btn gold" type="button" data-assemble>Assemble crew</button>
+      <a class="btn" href="#play">Enter field</a>
+    </div>
+    <p id="lobby-note">No invite will be sent.</p>
+  </section>
+  <section id="play">
+    <p class="kicker">Field</p>
+    <h2>Snap. Throw. Catch.</h2>
+    <button class="btn gold" type="button" data-snap>Snap</button>
+    <div class="field" aria-hidden="true"><span id="css-ball"></span><span class="ring"></span></div>
+  </section>
+  <p><a class="btn" href="/#lobby">Open this lobby in the 3D tour</a></p>
+</main>
+<p class="disclaimer">VaultSesh.com · concept preview · features shown are not live</p>
+<script type="module" src="/exp/routes.js"></script>
+</body>
+</html>

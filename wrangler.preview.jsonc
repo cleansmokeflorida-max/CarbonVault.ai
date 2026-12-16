@@ -1,0 +1,15 @@
+// Preview only. Do not use this file for production, and do not attach vaultsesh.com.
+// The production waitlist KV is intentionally absent so this preview cannot store signups.
+{
+  "name": "techsesh-preview",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-03-07",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}
