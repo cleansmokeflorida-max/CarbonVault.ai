@@ -20,6 +20,16 @@
   "vars": {
     "REQUESTS_PER_HOUR": "5"
   },
+  // Branch previews (npx wrangler preview) must not use the production waitlist.
+  // Namespace title: carbonsesh-preview-requests
+  "previews": {
+    "vars": {
+      "REQUESTS_PER_HOUR": "5"
+    },
+    "kv_namespaces": [
+      { "binding": "REQUESTS_KV", "id": "c52e1ce38e2c4896b13f96ac7339ff9f" }
+    ]
+  },
   // Optional secret (never in this file): ADMIN_TOKEN — enables GET /api/admin/requests
   "observability": { "enabled": true }
 }
