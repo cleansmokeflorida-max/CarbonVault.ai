@@ -6,14 +6,17 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = (t) => t * t * (3 - 2 * t);
 
-  $("#yr").textContent = new Date().getFullYear();
+  const yrEl = $("#yr");
+  if (yrEl) yrEl.textContent = new Date().getFullYear();
 
   /* ---- nav ---- */
   const menu = $("#menu"), links = $("#links");
-  const setMenu = (open) => { menu.setAttribute("aria-expanded", open); links.classList.toggle("open", open); };
-  menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
-  links.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  if (menu && links) {
+    const setMenu = (open) => { menu.setAttribute("aria-expanded", open); links.classList.toggle("open", open); };
+    menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+    links.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  }
 
   /* ---- vault door: scroll drives dial → bolts → swing → reveal ---- */
   const gate = $("#gate"), stage = $("#stage"), copy = $("#copy"), lamp = $("#lamp"), lampText = $("#lampText");
@@ -39,23 +42,26 @@
     const max = gate.offsetHeight - innerHeight;
     return max > 0 ? clamp(-gate.getBoundingClientRect().top / max) : 0;
   };
-  if (!reduced) {
-    let raf = 0;
-    const tick = () => { raf = 0; const p = progress(); if (Math.abs(p - state.p) > 0.0004) { state.p = p; setP(p); } };
-    const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    addEventListener("scroll", req, { passive: true });
-    addEventListener("resize", req);
-    tick();
-  } else { setP(0); }
+  if (gate && stage && copy && lamp && lampText) {
+    if (!reduced) {
+      let raf = 0;
+      const tick = () => { raf = 0; const p = progress(); if (Math.abs(p - state.p) > 0.0004) { state.p = p; setP(p); } };
+      const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+      addEventListener("scroll", req, { passive: true });
+      addEventListener("resize", req);
+      tick();
+    } else { setP(0); }
 
-  // "Open the vault": scroll to where the door is fully open and the gallery begins
-  $("#open").addEventListener("click", (e) => {
-    e.preventDefault();
-    const target = reduced ? $("#collection") : null;
-    if (target) { target.scrollIntoView(); return; }
-    const y = gate.offsetTop + gate.offsetHeight - innerHeight + 2;
-    scrollTo({ top: y, behavior: "smooth" });
-  });
+    // "Open the vault": scroll to where the door is fully open and the gallery begins.
+    const openBtn = $("#open");
+    if (openBtn) openBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const target = reduced ? $("#collection") : null;
+      if (target) { target.scrollIntoView(); return; }
+      const y = gate.offsetTop + gate.offsetHeight - innerHeight + 2;
+      scrollTo({ top: y, behavior: "smooth" });
+    });
+  }
 
   /* ---- gold dust ---- */
   const cv = $("#dust");
@@ -215,7 +221,7 @@
 
   /* ---- enquire buttons preselect the form ---- */
   const sel = $("#f-interest");
-  $$(".enq, .cap").forEach((b) => b.addEventListener("click", () => {
+  if (sel) $$(".enq, .cap").forEach((b) => b.addEventListener("click", () => {
     sel.value = b.dataset.interest || "";
     $("#access").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
     setTimeout(() => $("#f-name").focus({ preventScroll: true }), reduced ? 0 : 600);
@@ -236,6 +242,7 @@
 
   /* ---- access form ---- */
   const form = $("#form"), status = $("#status"), submit = $("#submit");
+  if (form && status && submit) {
   const show = (id, msg) => {
     const el = $("#e-" + id); if (!el) return;
     el.textContent = msg || "";
@@ -273,6 +280,7 @@
       submit.disabled = false; submit.textContent = "Request access";
     }
   });
+  }
 
 
   /* ---- Creator house video: muted autoplay, ping-pong, pause off-screen ---- */
@@ -531,24 +539,12 @@
       }
     });
 
-    // Wheel / pinch zoom: over the stage only.
+    // Pinch can scale the chart. It does not capture the wheel or enter a room.
     const onZoom = (delta) => {
-      if (diving) return;
-      zoom = Math.max(0.4, Math.min(4, zoom * delta));
-      if (level === 1 && zoom >= 1.55) {
-        const focused = document.activeElement && document.activeElement.closest && document.activeElement.closest(".ex-btn");
-        const btn = focused || $(".ex-btn", helix);
-        const c = btn && DATA.creators.find((x) => x.id === btn.dataset.id);
-        if (c) { zoom = 1; diveTo(c, btn); }
-        return;
-      }
-      if (level === 2 && zoom <= 0.7) { zoom = 1; zoomOut(); return; }
-      if (level === 1 && !reduced) cam.style.transform = `scale(${zoom})`;
+      if (diving || reduced || level !== 1) return;
+      zoom = Math.max(0.9, Math.min(1.2, zoom * delta));
+      cam.style.transform = `scale(${zoom})`;
     };
-    stage.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      onZoom(e.deltaY > 0 ? 0.92 : 1.08);
-    }, { passive: false });
 
     // Pinch
     const pointers = new Map();

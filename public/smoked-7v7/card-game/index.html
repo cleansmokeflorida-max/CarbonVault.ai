@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SMOKED 7v7 card game — preview</title>
+<meta name="description" content="SMOKED 7v7 card game preview. Place a card, read the move, reset. Nothing is saved.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/experience.css">
+<script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
+</head>
+<body class="tour">
+<a class="skip" href="#table">Skip to the table</a>
+<header class="topbar">
+  <a class="brand" href="/"><b>VAULT</b> SESH</a>
+  <nav class="tour-nav" aria-label="Cards">
+    <a href="/">Tour</a>
+    <a href="/smoke-sesh">Smoke Sesh</a>
+    <a href="/smoked-7v7/video-game">Field</a>
+    <a href="/tech-sesh" data-tech-label>TechSesh</a>
+    <a href="/collection">Collection</a>
+  </nav>
+</header>
+<main class="page" id="table">
+  <p class="kicker">SMOKED 7v7 · Card game · Preview</p>
+  <h1>The playmat.</h1>
+  <p>Place one card, read the preview of the move, then reset. This page does not contact the server.</p>
+  <div class="mat"><p id="mat-msg">Playmat empty.</p></div>
+  <ul class="hand" id="hand">
+    <li><button type="button" data-card="Scout" aria-pressed="false">Scout</button></li>
+    <li><button type="button" data-card="Anchor" aria-pressed="false">Anchor</button></li>
+    <li><button type="button" data-card="Cut" aria-pressed="false">Cut</button></li>
+    <li><button type="button" data-card="Screen" aria-pressed="false">Screen</button></li>
+    <li><button type="button" data-card="Hold" aria-pressed="false">Hold</button></li>
+  </ul>
+  <button class="btn" id="reset-cards" type="button">Reset</button>
+</main>
+<p class="disclaimer">VaultSesh.com · concept preview · features shown are not live</p>
+<script type="module" src="/exp/routes.js"></script>
+</body>
+</html>
