@@ -3,203 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vault Sesh — concept preview</title>
-<meta name="description" content="Vault Sesh concept preview. A 3D tour of the vault, the glasses, the wings, and the gold strand. Features shown are not live.">
+<title>Vault Sesh — turn the wheel</title>
+<meta name="description" content="Turn the wheel. Six bolts. One motion. A concept preview of Vault Sesh. Features shown are not live.">
 <meta name="theme-color" content="#070605">
-<meta property="og:title" content="Vault Sesh — concept preview">
-<meta property="og:description" content="Turn the wheel. Six bolts, one motion. Features shown are not live.">
-<meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/experience.css">
+<link rel="stylesheet" href="/cine/cine.css">
 <script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
 </head>
-<body class="tour">
-<a class="skip" href="#door">Skip to the tour</a>
-<header class="topbar">
-  <a class="brand" href="#door"><b>VAULT</b> SESH</a>
-  <nav class="tour-nav" aria-label="Tour">
-    <a href="#door">Door</a>
-    <a href="#glasses">Glasses</a>
-    <a href="#hall">Hall</a>
-    <a href="#founder">Founder</a>
-    <a href="#travel">Travel</a>
-    <a href="#lobby">7v7</a>
-    <a href="#play">Play</a>
-    <a href="#lounge">Lounge</a>
-    <a href="#dirt">Dirt</a>
-    <a href="#pool">Pool</a>
-    <a href="#hangar">Hangar</a>
-    <a href="#dinos">Plaza</a>
-    <a href="#motors">Motors</a>
-    <a href="#helix">Helix</a>
-    <a href="/smoke-sesh">Smoke Sesh</a>
-    <a href="/smoked-7v7/video-game">Field</a>
-    <a href="/smoked-7v7/card-game">Cards</a>
-    <a href="/tech-sesh" data-tech-label>TechSesh</a>
-    <a href="/collection">Collection</a>
-  </nav>
-  <button class="btn" id="mute" type="button" aria-pressed="false">Sound off</button>
-</header>
-<p id="dbot-line" class="dbot-line" aria-live="polite">Dbot — Turn the wheel in a full circle. Six bolts, then the door swings.</p>
-<canvas id="gl" aria-hidden="true"></canvas>
-<p id="gl-note" class="gl-note" hidden></p>
-<main>
-<section id="door" data-room="door">
-  <div class="scrim copy">
-    <p class="kicker">Preview</p>
-    <h1>Vault Sesh</h1>
-    <p>The collection is just the start. Turn the wheel. Six bolts, one motion.</p>
-    <p id="door-state">Locked.</p>
-  </div>
-  <div class="wheel-dock">
-    <div id="wheel" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Vault wheel. Drag in a circle, or use the arrow keys."><span class="wheel-rotor" aria-hidden="true"></span><span class="wheel-label">Turn the wheel</span></div>
-    <div class="row">
-      <button class="btn gold" id="open-door" type="button">Open without gesture</button>
-      <button class="btn" id="reset-door" type="button">Reset lock</button>
+<body>
+<a class="skip" href="#wheel">Skip to the wheel</a>
+<div id="film">
+  <div class="stage">
+    <canvas id="view" aria-hidden="true"></canvas>
+    <video id="clip" playsinline muted preload="none"></video>
+    <button class="btn" id="mute" type="button" aria-pressed="false">Sound off</button>
+    <div class="copy">
+      <p class="kicker" id="kicker">Vault</p>
+      <h1 id="headline">Turn the wheel</h1>
+      <p class="sub" id="sub">Six bolts. One motion.</p>
     </div>
-  </div>
-</section>
-<section id="glasses" data-room="glasses">
-  <div class="scrim copy">
-    <p class="kicker">Infinity Glass</p>
-    <h2>Put on the glasses.</h2>
-    <p>See the digital side of the house. The visor is a clear wraparound model. The panels are a preview.</p>
-    <button class="btn gold" type="button" data-glasses aria-pressed="false">Put on the glasses</button>
-  </div>
-</section>
-<section id="hall" data-room="hall">
-  <div class="scrim copy">
-    <p class="kicker">The hall</p>
-    <h2>Glass panels.</h2>
-    <p>Four preview panels. No live friends, no live market.</p>
-    <button class="btn" type="button" data-glasses aria-pressed="false">Glasses</button>
-  </div>
-  <div class="panels" id="panels">
-    <article><h3>Friends</h3><p>Preview shelf. No names.</p></article>
-    <article><h3>Creators</h3><p>Preview shelf. No posts.</p></article>
-    <article><h3>Card market</h3><p>Sample chart, not a price.</p><svg class="chart" viewBox="0 0 200 70" aria-hidden="true"><polyline points="8,52 40,40 70,46 110,22 150,30 190,12"/></svg></article>
-    <article><h3>House</h3><p>Preview room. Not occupied.</p></article>
-  </div>
-</section>
-<section id="founder" data-room="founder">
-  <div class="scrim copy">
-    <p class="kicker">Founder vault</p>
-    <h2>Blood Diamond 1/1</h2>
-    <p>A concept acrylic slab on rubies and chrome. Not a listing, a grade, or an offer.</p>
-    <p><a class="btn" href="/collection">Open the collection</a></p>
-  </div>
-</section>
-<section id="travel" data-room="travel">
-  <div class="scrim copy">
-    <p class="kicker">Fast travel</p>
-    <h2>Red portal, blue portal.</h2>
-    <p>Dbot walks through when you ask. The page does not change rooms by itself.</p>
-    <button class="btn gold" type="button" data-travel>Walk the portals</button>
-    <p id="travel-note">Waiting.</p>
-    <p><a class="btn" href="#lobby">Continue to the lobby</a></p>
-  </div>
-</section>
-<section id="lobby" data-room="lobby" data-lobby>
-  <div class="scrim copy">
-    <p class="kicker">Smoked 7v7 · preview</p>
-    <h2>Inner lobby</h2>
-    <p>Home and away. Seven slots each. Ready and open are labels, not a live match.</p>
-  </div>
-  <div class="slot-board">
-    <section><h3>Home</h3><ol>
-      <li data-slot="ready">Ready · Preview</li><li data-slot="ready">Ready · Preview</li><li data-slot="ready">Ready · Preview</li><li data-slot="ready">Ready · Preview</li>
-      <li data-slot="open">Open · Preview</li><li data-slot="open">Open · Preview</li><li data-slot="open">Open · Preview</li>
-    </ol></section>
-    <section><h3>Away</h3><ol>
-      <li data-slot="ready">Ready · Preview</li><li data-slot="ready">Ready · Preview</li><li data-slot="open">Open · Preview</li><li data-slot="open">Open · Preview</li>
-      <li data-slot="open">Open · Preview</li><li data-slot="open">Open · Preview</li><li data-slot="open">Open · Preview</li>
-    </ol></section>
-  </div>
-  <div class="row">
-    <button class="btn gold" type="button" data-assemble>Assemble crew</button>
-    <a class="btn" href="#play">Enter field</a>
-  </div>
-  <p id="lobby-note">No invite will be sent.</p>
-</section>
-<section id="play" data-room="play">
-  <div class="scrim copy">
-    <p class="kicker">Pass and control</p>
-    <h2>Snap. Throw. Catch.</h2>
-    <p>A motion preview. The ring is the catch. Nobody is keeping score.</p>
-    <button class="btn gold" type="button" data-snap>Snap</button>
-  </div>
-  <div class="field" aria-hidden="true"><span id="css-ball"></span><span class="ring"></span></div>
-</section>
-<section id="lounge" data-room="lounge">
-  <div class="scrim copy">
-    <p class="kicker">Football lounge</p>
-    <h2>Crew silhouettes.</h2>
-    <p>Generic figures only. No people, no franchise characters.</p>
-  </div>
-</section>
-<section id="dirt" data-room="dirt">
-  <div class="scrim copy">
-    <p class="kicker">Dirt wing</p>
-    <h2>The line on the course.</h2>
-    <p>One rider follows the gold line. Preview traffic.</p>
-  </div>
-</section>
-<section id="pool" data-room="pool">
-  <div class="scrim copy">
-    <p class="kicker">Pool wing</p>
-    <h2>Choose a slide.</h2>
-    <p>Placeholders ride the tube. Pick a level. Nothing is booked.</p>
-    <div class="row">
-      <button class="btn" type="button" data-slide="1" aria-pressed="true">Level 1</button>
-      <button class="btn" type="button" data-slide="2" aria-pressed="false">Level 2</button>
-      <button class="btn" type="button" data-slide="3" aria-pressed="false">Level 3</button>
+    <div class="controls">
+      <div id="wheel" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Vault wheel. Drag in a circle, or use the arrow keys.">
+        <span class="rotor" aria-hidden="true"></span>
+        <span class="wheel-label">Turn the wheel</span>
+      </div>
+      <div class="row">
+        <button class="btn gold" id="open-vault" type="button">Open Vault</button>
+        <button class="btn" id="reset-vault" type="button">Reset</button>
+      </div>
     </div>
+    <div id="hub" hidden>
+      <button class="btn" type="button" data-room="smoke">Smoke Sesh</button>
+      <button class="btn" type="button" data-room="tech" data-tech-label>TechSesh</button>
+      <button class="btn" type="button" data-room="street">Streetz Sesh</button>
+      <button class="btn gold" type="button" data-room="seven">Smoked 7v7</button>
+    </div>
+    <aside id="card" hidden>
+      <p class="kicker" id="card-kicker"></p>
+      <h2 id="card-title"></h2>
+      <p id="card-copy"></p>
+      <a class="btn gold" id="card-link" href="/smoke-sesh">Open</a>
+      <a class="btn" id="card-extra" href="/smoked-7v7/card-game" hidden>Card game</a>
+      <button class="btn" id="back" type="button">Back to Hub</button>
+    </aside>
   </div>
-</section>
-<section id="hangar" data-room="hangar">
-  <div class="scrim copy">
-    <p class="kicker">Museum hangar</p>
-    <h2>Display shapes.</h2>
-    <p>A hull and a grounded rotorcraft. Concept models. They do not operate.</p>
-  </div>
-</section>
-<section id="dinos" data-room="dinos">
-  <div class="scrim copy">
-    <p class="kicker">Dinosaur plaza</p>
-    <h2>Two exhibits.</h2>
-    <p>A large theropod and a smaller one. They stay in the plaza.</p>
-  </div>
-</section>
-<section id="motors" data-room="motors">
-  <div class="scrim copy">
-    <p class="kicker">Crystal motor gallery</p>
-    <h2>A concept car.</h2>
-    <p>Crystal body, gold wheels, no badge. Not a product.</p>
-  </div>
-</section>
-<section id="helix" data-room="helix" data-tier="apex" data-strain="vault-sesh" data-lineage="origin" data-level="1" data-points="0">
-  <div class="scrim copy">
-    <p class="kicker">Sesh DNA</p>
-    <h2>The gold strand.</h2>
-    <p>Two strands, capsules along the helix. Sample identity: tier apex, lineage origin. Points are not live.</p>
-    <p><a class="btn" href="/collection#creator-dna">Open the DNA chart</a></p>
-  </div>
-</section>
-<section id="end" data-room="end">
-  <div class="scrim copy">
-    <p class="kicker">VaultSesh.com</p>
-    <h2>Concept preview.</h2>
-    <p>Features shown are not live. The domain is not connected. A one-week free trial, with no card, is not active.</p>
-    <p class="row">
-      <a class="btn gold" href="/collection#access">Request access</a>
-      <a class="btn" href="/smoke-sesh">Smoke Sesh</a>
-      <a class="btn" href="/tech-sesh"><span data-tech-label>TechSesh</span></a>
-    </p>
-  </div>
-</section>
-</main>
-<p class="disclaimer">VaultSesh.com · concept preview · features shown are not live</p>
-<script type="module" src="/exp/main.js"></script>
+</div>
+<footer class="foot">
+  <a class="btn" href="/collection">Collection</a>
+  <a class="btn" href="/collection#access">Request access</a>
+  <a class="btn" href="/smoke-sesh">Smoke Sesh</a>
+  <a class="btn" href="/tech-sesh" data-tech-label>TechSesh</a>
+  <a class="btn" href="/smoked-7v7/video-game">7v7 field</a>
+  <a class="btn" href="/smoked-7v7/card-game">Card game</a>
+  <p class="disclaimer">VaultSesh.com · concept preview · features shown are not live</p>
+</footer>
+<script type="module" src="/cine/app.js"></script>
 </body>
 </html>
