@@ -132,7 +132,8 @@ html.rm .stage { position: relative; height: auto; min-height: 100svh; }
 #hub { grid-template-columns: 1fr 1fr; }
 #hub button, #card a, #card button { width: 100%; }
 #card h2 { font-family: var(--serif); margin: 0; font-size: clamp(32px, 6vw, 52px); }
-#card[hidden], #hub[hidden], .controls.is-hidden { display: none; }
+[hidden] { display: none !important; }
+#card[hidden], #hub[hidden], .controls.is-hidden { display: none !important; }
 .foot {
   position: relative;
   z-index: 2;
