@@ -1,8 +1,1 @@
-node_modules
-.wrangler
-.dev.vars
-*.log
-public/fonts/*.woff2
-public/og.jpg
-public/img/
-public/video/
+node_modules/\ndist/*.jpeg\ndist/data.js\ndist/media/\ndist/img/\ndist/app.js\n.openai/\n

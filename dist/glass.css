@@ -1,0 +1,65 @@
+#gate{isolation:isolate;background:#050404;gap:1.25rem;padding:6vw;padding-bottom:9svh}
+#gate:before,#gate:after{content:"";position:absolute;inset:0;z-index:-1}
+#gate:before{background:url(img/estate.jpg) 60% center/cover;animation:fly 18s ease-out both}
+@keyframes fly{from{transform:scale(1.01)}to{transform:scale(1.14)}}
+#gate:after{background:linear-gradient(90deg,#05040483,transparent 78%),linear-gradient(0deg,#050404fa,transparent 69%),linear-gradient(#0504049c,transparent 25%)}
+#gate h1{font-size:clamp(5rem,10.8vw,12rem);line-height:1;letter-spacing:-.055em}
+#gate .status{position:absolute;right:5vw;bottom:5vh;font-size:12px;color:#ffedc9}
+#gate .lede{display:none}
+#gate .eyebrow{display:block;color:#efd5a1!important;letter-spacing:.32em}
+#gate .btn{border-radius:40px;letter-spacing:.1em;padding:0 24px;font-size:14px;gap:10px;text-transform:none}
+#gate .btn:not(.solid){background:#05040450;backdrop-filter:blur(10px);border-color:#fff6}
+#gate .btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5}
+#brand{position:absolute;inset:5vh 5vw auto;display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+#brand svg{width:47px;stroke:#ffdfaa;fill:none;stroke-width:1.2}
+#gate .status:before{content:'◆';margin-right:12px}
+#home .ui{padding:3rem 5vw 6vh;gap:14px}
+#home h2{font-size:clamp(3rem,7vw,7rem)}
+#home .sub{max-width:none}
+#home .actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions button,#dock button,#drawer,.getoff,.sheet .btn{border-radius:24px}
+.actions button{font-size:14px;letter-spacing:.06em;text-transform:none;background:#0b090c99;backdrop-filter:blur(15px)}
+.actions button.solid{background:#f2ede4}
+#skip{position:absolute;right:5vw;top:5vh;border:1px solid #fff5;padding:10px 18px;border-radius:30px;background:#05040480}
+.ready #skip{display:none}
+#dock{right:3vw;top:16vh;gap:8px}
+#dock button,#drawer{background:linear-gradient(120deg,#312a368c,#0a0a13d9);backdrop-filter:blur(25px);border-color:#f2ede44f}
+#drawer{margin:auto;color:var(--bone);background-color:#090811b0}
+#drawerbody a{display:block;text-decoration:none;color:#f7d49d;padding:14px 0}
+#drawer.large{width:min(96vw,900px);max-height:92svh}
+#drawerbody .photoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:15px}
+#drawerbody .photoGrid button{display:block;border:0;padding:0;font-size:14px}
+#drawerbody .photoGrid button:after{display:none}
+#drawerbody .photoGrid img{width:100%;display:block;margin-bottom:6px}
+.photoGrid small{display:block;color:#e5c997}
+#drawerbody input{width:100%;padding:13px;margin:0 0 18px;border:1px solid #fff4;border-radius:10px;background:#0004;color:white;font:inherit}
+#drawerbody .detail{display:block;width:auto;max-width:100%;max-height:48svh;margin:auto;border:2px solid #eed29b;box-shadow:0 0 22px #bb89ff66;cursor:zoom-in}
+#drawerbody .detail.big{max-width:none;max-height:none;min-width:110%;cursor:zoom-out}
+#drawerbody .zoom{overflow:auto;max-height:52svh;padding:10px}
+#drawerbody .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+#drawerbody .actions button{width:auto;border:1px solid #fff4;padding:10px 14px}
+#drawerbody .actions button:after{display:none}
+#drawername{font-size:clamp(24px,4vw,34px)}
+#drawer #dismiss{min-height:44px}
+#drawerbody button:hover{color:#ffd8a3}
+#home:has(.ui) .ui{pointer-events:none}
+#home .actions button{pointer-events:auto}
+#gate{overflow:hidden}
+@media(max-width:700px){
+#gate{padding:0 5vw 11svh;gap:14px}#gate:before{background-position:54% center}
+#gate h1{font-size:16.4vw}#gate .btn{padding:0 15px;font-size:14px;letter-spacing:0;gap:6px}#gate .status{display:block;left:6vw;bottom:4vh}
+#brand{font-size:10px}#home .actions button{padding:0 14px;font-size:13px}
+#home .ui{padding-bottom:4vh}#home .sub{font-size:16px}
+#dock{top:22vh}#dock button{padding:10px;font-size:13px}
+#gate .eyebrow{font-size:11px}#drawer{padding:16px}
+}
+@media(max-height:510px){#gate{gap:5px;padding-bottom:6vh}#gate h1{font-size:54px}#gate .eyebrow,#home .sub{display:none}#dock{top:20vh;gap:3px}#dock button{padding:7px}#home .ui{padding-top:0}}
+@font-face{font-family:"Bodoni Moda";src:url(bodoni-moda-latin-standard-normal.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(bodoni-moda-latin-standard-italic.woff2);font-style:italic;font-weight:400 900;font-display:swap}
+@font-face{font-family:Jost;src:url(jost-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}
+#gate .choices{flex-wrap:wrap}
+#gate .btn{min-height:48px}
+#home .actions button{border:1px solid #ffeac480}
+#glassMenu{border-color:#edd2a9;color:#ffeac4}
+#drawerbody .portal{padding:16px;display:block;border-radius:12px;background:#ffe2aa10;margin-bottom:12px}
+#home:not(.on){pointer-events:none}#home:not(.ready) .actions button{pointer-events:none}#home.ready .actions button{pointer-events:auto}
